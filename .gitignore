@@ -1,0 +1,39 @@
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Logs and temporary output
+*.log
+logs/
+tmp/
+temp/
+coverage/
+
+# JavaScript / web build output (reserved for future implementation)
+node_modules/
+dist/
+build/
+.next/
+.vite/
+
+# Test and tool caches
+.cache/
+.pytest_cache/
+__pycache__/
+
+# Local user data and uploads; never commit personal subscription data
+data/
+uploads/
+screenshots/
