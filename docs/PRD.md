@@ -2,7 +2,7 @@
 
 ## Status
 
-Draft for incremental release planning. **Confirmed** items are product-owner decisions; implementation approaches remain open until architecture decisions are approved.
+**Confirmed** items are product-owner decisions. The [TG-005 architecture](ARCHITECTURE.md) records approved design choices and identifies remaining implementation decisions.
 
 ## Goal
 
@@ -30,8 +30,8 @@ Help an individual prevent unwanted subscription charges by making cancellation 
 | FR-2 | A record includes name, known price, original currency, cadence, next event date, cancellation buffer, provider deadline when known, cancellation URL, notes, and subscription intent. | Confirmed core fields; detailed model open |
 | FR-3 | Monthly, annual, and custom renewal intervals are supported. | Confirmed |
 | FR-4 | The default safety buffer is 48 hours and users can configure it. | Confirmed |
-| FR-5 | An explicit provider cancellation deadline overrides any estimated deadline. | Confirmed |
-| FR-6 | If no provider deadline exists, the product calculates an estimated cancellation deadline. | Confirmed intent; formula open |
+| FR-5 | An explicit provider cutoff is the authoritative cancellation deadline. The recommended action time can be earlier. | Confirmed |
+| FR-6 | Recommend action at the earlier of the provider cutoff and billing time minus the configured buffer when both are known. With only billing, use the buffered estimate. With only a cutoff, use that cutoff. | Confirmed |
 | FR-7 | The dashboard shows approaching and overdue cancellation deadlines. | Proposed detail |
 | FR-8 | The product gives a likely-duplicate warning before save. | Confirmed intent |
 | FR-9 | Money at risk represents potential upcoming charges requiring a user decision. | Confirmed |
@@ -41,31 +41,40 @@ Help an individual prevent unwanted subscription charges by making cancellation 
 | FR-13 | Subscription intent, actual lifecycle status, cancellation-confirmation status, and reminder-delivery/acknowledgement status remain separate concepts. | Confirmed |
 | FR-14 | Intent to cancel is never treated as confirmed cancellation. Provider cancellation deadlines and safety buffers are independent of intent. | Confirmed |
 
-### Proposed domain rules
+### Deadline policy
 
-- Estimated deadline = next billing or trial-end date minus the configured safety buffer, in the applicable timezone, only when no explicit provider deadline exists.
+Preserve original date values, precision, exact instants and source timezone. For a date-only value, plan conservatively from the beginning of the specified civil date in the relevant IANA zone and label it estimated. The default buffer is 48 elapsed hours before billing. Apply it once. Show billing time or its estimate, the provider cutoff and recommended action time distinctly. Uncertain zones need review, and a passed cutoff remains visible. [Deadline decision and examples](decisions/0003-deadline-policy.md)
+
+### Other domain rules and proposed details
+
 - Known monetary risks are grouped by original currency; records with unknown prices are shown separately as needing review.
 - Likely duplicates use normalized names plus matching or near-matching dates/cadences; the user makes the final decision.
 - Cancellation links only support user-initiated navigation; TrialGuard never cancels a subscription automatically.
-- Intent directs reminder emphasis without changing the deadline calculation: cancel intent escalates before the cancellation deadline, decide intent requests a decision before the buffer, and continue intent retains a non-urgent renewal notice.
+- Intent changes reminder emphasis. Cancel intent prompts cancellation action, decide intent asks for a decision by the recommended action time, and continue intent retains a non-urgent renewal notice.
 - Money at risk distinguishes unplanned potential charges (cancel or decide intent) from intentionally accepted recurring commitments (continue intent). Unknown prices remain unresolved rather than zero, and currencies remain separate.
+
+V0.1 may optionally export an `.ics` file for manual import. A file download establishes export only.
 
 ## V0.2 — Usable MVP
 
 ### Confirmed scope
 
-- Authentication, secure cloud-backed storage, and cross-device synchronization.
-- Google Calendar integration.
+- Google identity-only authentication, authoritative PostgreSQL/Supabase storage and cross-device synchronization. Signed-in writes require connectivity and expected revisions. Import local records only after validation, preview and user approval.
+- Separately authorized integration with a dedicated TrialGuard Google Calendar.
 - Cancellation reminders that work while the website is closed.
 - Basic data export and deletion.
+
+Show save, pending scheduling, provider-confirmed scheduling, connection failures, overdue work and user acknowledgement separately. A user-initiated test reminder can record actual device observation. [Reminder design](INTEGRATION_DESIGN.md)
 
 ## V0.3 — Intelligent MVP
 
 ### Confirmed scope
 
-- Authorized Gmail detection, rule-based extraction, and smart pasted-text capture.
+- Separately authorized Gmail detection through bounded polling, rule-based extraction and independently usable pasted confirmation text. Manual tracking and paste remain available during Gmail failures.
 - Subscription review inbox, duplicate merging, and cancellation-confirmation detection.
 - Browser-based capture if feasible within the timeline.
+
+Show candidate expiry and prioritize review of imminent deadlines before cleanup. Raw input is transient, unreviewed candidates expire after 30 days, sanitized job diagnostics after 14 days, and tokens are retained while connected. Confirmed subscriptions and cancellation history are retained until user deletion. Backup retention depends on verified operational policy. [Retention and deletion](THREAT_MODEL.md)
 
 ## Non-functional and security requirements
 
@@ -80,7 +89,7 @@ Help an individual prevent unwanted subscription charges by making cancellation 
 
 - A user can create and edit locally stored trial and recurring-subscription records.
 - The 48-hour default buffer is applied and can be changed.
-- Provider deadlines visibly override estimated deadlines.
+- A provider cutoff is labeled as the authoritative deadline even when the recommended action time is earlier.
 - Calculations work for supported cadences and tested date edge cases.
 - Known monetary risk is grouped by original currency and unknown prices are not zero.
 - Likely duplicates are warned about, but users retain the save decision.
@@ -89,10 +98,10 @@ Help an individual prevent unwanted subscription charges by making cancellation 
 
 ## Open decisions
 
-1. V0.2 authentication, cloud storage, and synchronization provider/architecture.
-2. Closed-site reminder mechanism, platform support, and reliable-delivery wording.
-3. Calendar scopes, account consent, calendar selection, event updates, and revocation.
-4. Exact timezone model and custom-interval representation.
+1. Detailed schema, constraints, revision and import representations.
+2. Verified device/platform support for closed-site Calendar reminders.
+3. Final OAuth configuration, scope review, revocation boundaries and public-release eligibility.
+4. Custom-interval units and representation of ambiguous source dates.
 5. Currency display/locales and whether optional conversion is ever allowed.
-6. Archive/deletion semantics, export format, deployment, and data-retention policy.
+6. Archive semantics, export schema, deletion recovery, deployment eligibility and verified backup retention.
 7. Detailed lifecycle states, cancellation-confirmation evidence, reminder-delivery/acknowledgement states, and the database representation of intent.

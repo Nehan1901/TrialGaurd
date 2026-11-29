@@ -26,6 +26,8 @@ Project initialization and release scoping are complete. This repository current
 - [Product brief](docs/PRODUCT_BRIEF.md)
 - [Product requirements document](docs/PRD.md)
 - [Roadmap](docs/ROADMAP.md)
+- [System architecture and decision records](docs/ARCHITECTURE.md)
+- [Integration design](docs/INTEGRATION_DESIGN.md), [threat model](docs/THREAT_MODEL.md), and [deployment strategy](docs/DEPLOYMENT_STRATEGY.md)
 - [Competitor analysis](docs/COMPETITOR_ANALYSIS.md)
 - [Product validation](docs/PRODUCT_VALIDATION.md)
 - [Challenge requirements tracker](evidence/CHALLENGE_REQUIREMENTS.md)
@@ -35,7 +37,8 @@ Project initialization and release scoping are complete. This repository current
 - [TG-002 repository validation evidence](evidence/TG-002_REPOSITORY_VALIDATION.md)
 - [TG-003 agent-instructions review evidence](evidence/TG-003_AGENT_INSTRUCTIONS_REVIEW.md)
 - [TG-004 competitor-analysis evidence](evidence/TG-004_COMPETITOR_ANALYSIS.md)
+- [TG-005 system-design evidence](evidence/TG-005_SYSTEM_DESIGN.md)
 
 ## Next recommended task
 
-Proceed to TG-005 high-level system design when instructed, prioritizing a migration-safe persistence boundary, intent/lifecycle-state separation, and reliable closed-site reminder delivery.
+TG-006 — Database and Domain Data Model Design is ready for separate authorization. The next design should translate the approved module contracts, date policy, retention rules and isolation boundaries into a data model.
