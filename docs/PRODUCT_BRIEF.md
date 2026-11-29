@@ -17,6 +17,8 @@ TrialGuard is a responsive, privacy-first PWA that gives an individual one place
 - Explicit provider cancellation deadlines take precedence over estimated deadlines.
 - Money at risk means potential upcoming charges requiring a user decision.
 - Unknown prices are not zero; original currencies are retained and never silently combined.
+- Subscription intent is required: `cancel_before_renewal`, `decide_before_renewal`, or `continue_subscription`; the default without an explicit selection is `decide_before_renewal`.
+- Intent, actual lifecycle status, cancellation confirmation, and reminder delivery/acknowledgement are separate concepts. Intent does not alter provider deadlines or safety buffers, and intent to cancel is not confirmation.
 - Cross-device synchronization and reminders that work while the website is closed are required for V0.2.
 - No bank credentials or payment-card details will be collected.
 - The product remains free for personal usage wherever feasible, prefers open source, and has no mandatory paid AI API.
@@ -28,7 +30,7 @@ TrialGuard is a responsive, privacy-first PWA that gives an individual one place
 ### V0.1 — Functional Prototype
 
 - Responsive PWA, manual registration/editing, and local persistence.
-- Trial and renewal tracking, configurable buffers, cancellation URL, money-at-risk dashboard, and basic duplicate warnings.
+- Trial and renewal tracking, configurable buffers, cancellation URL, subscription intent, money-at-risk dashboard, and basic duplicate warnings.
 - Tested date and reminder calculations.
 
 ### V0.2 — Usable MVP

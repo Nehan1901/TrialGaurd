@@ -13,8 +13,8 @@ This approved release sequence has no delivery dates yet. Official challenge lif
 ## V0.1 — Functional Prototype
 
 - Build responsive PWA foundations and local subscription editing.
-- Implement monthly, annual, and custom renewal tracking; provider deadlines; 48-hour configurable buffers; cancellation URLs; urgency views; and duplicate warnings.
-- Implement separate original-currency money-at-risk views with unknown-price review states.
+- Implement monthly, annual, and custom renewal tracking; provider deadlines; 48-hour configurable buffers; cancellation URLs; urgency views; duplicate warnings; and the three subscription-intent choices.
+- Implement separate original-currency money-at-risk views with unknown-price review states and a distinction between unplanned potential charges and intentionally accepted commitments.
 - Test core date and reminder calculations.
 - Preserve a persistence adapter boundary for V0.2 migration.
 
@@ -45,5 +45,5 @@ This approved release sequence has no delivery dates yet. Official challenge lif
 | V0.1 architecture | Local data model and persistence adapter | Enables a controlled V0.2 migration. |
 | V0.2 architecture | Authentication, cloud storage, and synchronization design | Synchronization is required, but provider/privacy design is open. |
 | V0.2 reminders | Closed-site delivery mechanism and platform scope | Required capability with platform-specific constraints. |
-| Data rules | Timezones, custom cadence, currencies, export, deletion | Determines user-visible correctness. |
+| Data rules | Timezones, custom cadence, currencies, subscription-intent lifecycle separation, export, deletion | Determines user-visible correctness. |
 | Release path | Hosting/runnable release and CI/CD approach | Determines cost, privacy, and challenge evidence. |

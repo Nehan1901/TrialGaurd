@@ -12,6 +12,12 @@ This is an initial internal template. The official challenge Evidence Pack forma
 - Challenge submission URL: Pending
 - Last updated: 2026-11-29
 
+## Repository chronology context
+
+- At the start of the TG-001 documentation activity, the working tree was observed as an initialized repository without the TrialGuard planning artifacts. That was a factual observation of the workspace at that time, not a claim about all Git history.
+- The initial commit (`56e882d`, 2026-11-29) contained only `LICENSE`. The documentation foundation was added in `57743bf`, then the release scope was refined in `8720744` after a merge commit (`e6ceed2`).
+- TG-002 later verified four commits on `main`, with the local `origin/main` reference at `8720744`. This is the current repository observation as of 2026-11-29; it does not invalidate the initial TG-001 workspace observation.
+
 ## Problem and intended outcome
 
 TrialGuard aims to help people avoid unwanted free-trial and subscription charges by giving them a privacy-conscious, cross-platform place to track deadlines and cancellation buffers.
@@ -37,7 +43,8 @@ TrialGuard aims to help people avoid unwanted free-trial and subscription charge
 
 | Date | Item | Command or method | Result |
 | --- | --- | --- | --- |
-| 2026-11-29 | Workspace inspection | Read-only Git status and file listing | Empty initialized Git repository observed; no commits. |
+| 2026-11-29 | Workspace inspection | Read-only Git status and file listing | Original work-log observation: an initialized workspace without TrialGuard planning artifacts was inspected. TG-002 chronology verification later established that a LICENSE-only initial commit already existed. |
+| 2026-11-29 | TG-002 chronology verification | Read-only `git show`, `git ls-tree`, branch, remote, and log inspection | Initial commit contained `LICENSE`; later commits added and refined documentation; four commits were present at TG-002 review. |
 
 ## Risks and mitigations
 

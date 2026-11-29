@@ -30,6 +30,18 @@ TrialGuard is a privacy-first, free-first subscription-management Progressive We
 - Test untrusted-input boundaries for integrations and extraction features before enabling them.
 - Do not claim tests passed unless they were actually run; record the command and result accurately.
 
+## Definition of done
+
+- Treat a task as done only when its approved requirements are met, relevant tests or reviews have been performed and recorded, and affected product, privacy, and evidence documentation is current.
+- Review accessibility, timezone, data-migration, and privacy impacts when the change can affect them.
+- Do not represent unimplemented, unverified, or externally dependent behavior as complete.
+
+## Human approval boundaries
+
+- Obtain explicit approval before changing confirmed product requirements; adding a dependency, external service, authentication flow, OAuth scope, or data migration; deploying; sending external communications; or committing, pushing, rewriting history, or changing Git configuration.
+- Present a threat-model note before security-sensitive work. It must identify data flows, trust boundaries, credible abuse cases, mitigations, and residual risks.
+- Preserve factual historical evidence. If repository state changes, record the new observation with its date and context rather than overwriting the earlier observation.
+
 ## Git rules
 
 - Keep changes focused and review the working tree before committing.

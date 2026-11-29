@@ -20,13 +20,14 @@ Help an individual prevent unwanted subscription charges by making cancellation 
 6. Money-at-risk dashboard.
 7. Tested date and reminder calculations.
 8. Persistence boundaries that allow migration to V0.2 cloud storage without unnecessary domain/UI rewriting.
+9. Subscription intent with independent lifecycle, confirmation, and reminder-status concepts.
 
 ### Functional requirements
 
 | ID | Requirement | Status |
 | --- | --- | --- |
 | FR-1 | Users can manually create and edit subscription or trial records. | Confirmed |
-| FR-2 | A record includes name, known price, original currency, cadence, next event date, cancellation buffer, provider deadline when known, cancellation URL, and notes. | Proposed field detail |
+| FR-2 | A record includes name, known price, original currency, cadence, next event date, cancellation buffer, provider deadline when known, cancellation URL, notes, and subscription intent. | Confirmed core fields; detailed model open |
 | FR-3 | Monthly, annual, and custom renewal intervals are supported. | Confirmed |
 | FR-4 | The default safety buffer is 48 hours and users can configure it. | Confirmed |
 | FR-5 | An explicit provider cancellation deadline overrides any estimated deadline. | Confirmed |
@@ -36,6 +37,9 @@ Help an individual prevent unwanted subscription charges by making cancellation 
 | FR-9 | Money at risk represents potential upcoming charges requiring a user decision. | Confirmed |
 | FR-10 | Unknown prices are visible as unresolved and are never treated as zero. | Confirmed |
 | FR-11 | Original currencies are retained and not silently combined. | Confirmed |
+| FR-12 | A user selects `cancel_before_renewal`, `decide_before_renewal`, or `continue_subscription` for each record. When no explicit selection exists, the product uses `decide_before_renewal`. | Confirmed |
+| FR-13 | Subscription intent, actual lifecycle status, cancellation-confirmation status, and reminder-delivery/acknowledgement status remain separate concepts. | Confirmed |
+| FR-14 | Intent to cancel is never treated as confirmed cancellation. Provider cancellation deadlines and safety buffers are independent of intent. | Confirmed |
 
 ### Proposed domain rules
 
@@ -43,6 +47,8 @@ Help an individual prevent unwanted subscription charges by making cancellation 
 - Known monetary risks are grouped by original currency; records with unknown prices are shown separately as needing review.
 - Likely duplicates use normalized names plus matching or near-matching dates/cadences; the user makes the final decision.
 - Cancellation links only support user-initiated navigation; TrialGuard never cancels a subscription automatically.
+- Intent directs reminder emphasis without changing the deadline calculation: cancel intent escalates before the cancellation deadline, decide intent requests a decision before the buffer, and continue intent retains a non-urgent renewal notice.
+- Money at risk distinguishes unplanned potential charges (cancel or decide intent) from intentionally accepted recurring commitments (continue intent). Unknown prices remain unresolved rather than zero, and currencies remain separate.
 
 ## V0.2 — Usable MVP
 
@@ -78,6 +84,7 @@ Help an individual prevent unwanted subscription charges by making cancellation 
 - Calculations work for supported cadences and tested date edge cases.
 - Known monetary risk is grouped by original currency and unknown prices are not zero.
 - Likely duplicates are warned about, but users retain the save decision.
+- Records without an explicit intent use `decide_before_renewal`; the user can revise intent without asserting that a cancellation has occurred.
 - Automated tests cover date/reminder, money-at-risk, and duplicate rules.
 
 ## Open decisions
@@ -88,3 +95,4 @@ Help an individual prevent unwanted subscription charges by making cancellation 
 4. Exact timezone model and custom-interval representation.
 5. Currency display/locales and whether optional conversion is ever allowed.
 6. Archive/deletion semantics, export format, deployment, and data-retention policy.
+7. Detailed lifecycle states, cancellation-confirmation evidence, reminder-delivery/acknowledgement states, and the database representation of intent.
