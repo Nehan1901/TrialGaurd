@@ -8,8 +8,8 @@ The following requirements were supplied in the project brief. The official life
 
 | Requirement | Current repository state | Evidence location |
 | --- | --- | --- |
-| Public GitHub repository | Not yet established or verified. | Pending |
-| Meaningful commit history | No commits exist at initialization. | Pending |
+| Public GitHub repository | Git remote was configured and a push to `origin/main` succeeded; repository visibility has not been independently verified. | Git remote / push record |
+| Meaningful commit history | Repository has commits; whether history is meaningful against challenge expectations remains to be established through future focused work. | Git history |
 | `AGENTS.md` | Created during initialization after approval. | `AGENTS.md` |
 | Codex Evidence Pack documenting stages and models used | Initial templates created; no official format or stages known. | `evidence/` |
 | Live URL or runnable release | Not created. | Pending |

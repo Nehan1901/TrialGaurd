@@ -7,7 +7,7 @@ This is an initial internal template. The official challenge Evidence Pack forma
 ## Project identification
 
 - Project: TrialGuard
-- Repository URL: Pending
+- Repository URL: `https://github.com/Nehan1901/TrialGaurd.git` (push to `origin/main` succeeded; public visibility not independently verified)
 - Live URL or runnable release: Pending
 - Challenge submission URL: Pending
 - Last updated: 2026-11-29
@@ -20,13 +20,16 @@ TrialGuard aims to help people avoid unwanted free-trial and subscription charge
 
 | Official stage name | Work completed | Codex capability/model record | Artifacts | Verification | Status |
 | --- | --- | --- | --- | --- | --- |
-| Pending official guidance | Project initialization and product scoping | See `MODEL_SELECTION.md` and `CODEX_LOG.md` | `README.md`, `docs/`, `AGENTS.md` | Documentation reviewed during creation; no app tests exist. | In progress |
+| Pending official guidance | Project initialization, product scoping, and product-owner approval of incremental release scope | See `MODEL_SELECTION.md` and `CODEX_LOG.md` | `README.md`, `docs/`, `AGENTS.md`, `evidence/` | Documentation consistency reviewed; no app tests exist. | In progress |
 
 ## Decisions and tradeoffs
 
 | Decision | Rationale | Alternatives considered | Status |
 | --- | --- | --- | --- |
 | Begin with manual tracking rather than automatic detection. | Keeps the MVP useful while avoiding sensitive OAuth, extraction, and operational complexity. | Gmail detection, OCR, browser extension, AI extraction. | Proposed MVP boundary |
+| Release V0.1 before V0.2 synchronization and closed-site reminders. | Enables a focused functional prototype while retaining synchronization and reminders as required usable-MVP capabilities. | Attempt all capabilities in one release. | Confirmed product-owner decision |
+| Keep original currencies separate and show unknown prices as unresolved. | Prevents misleading money-at-risk totals. | Treat unknown as zero or silently convert/sum currencies. | Confirmed product-owner decision |
+| Provider deadlines override estimated deadlines; default buffer is 48 hours. | Preserves explicit provider information while maintaining a practical default. | Estimate-only deadlines; another default buffer. | Confirmed product-owner decision |
 | Keep initial architecture modular monolith. | Aligns with the stated constraint and avoids premature distributed-system complexity. | Separate services. | Confirmed constraint |
 | Avoid bank and card data. | Required privacy and scope constraint. | Financial aggregation. | Confirmed constraint |
 
@@ -44,6 +47,7 @@ TrialGuard aims to help people avoid unwanted free-trial and subscription charge
 | Sensitive integration permissions | Defer Gmail/calendar work; document scopes and consent before implementation. | Open |
 | Untrusted external content | Validate and safely render all external inputs; use review inboxes for future integrations. | Open |
 | Reminder delivery reliability | Define platform expectations before promising notifications. | Open |
+| Cloud synchronization and authentication | Select a privacy-conscious, affordable design with a migration-safe boundary from local persistence. | Open |
 
 ## Outstanding official-guidance mapping
 

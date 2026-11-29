@@ -1,25 +1,25 @@
 # TrialGuard
 
-TrialGuard is a proposed free-first, privacy-first, cross-platform subscription-management web application. It is intended to help people avoid unwanted charges by tracking free trials and recurring subscriptions before renewal or billing deadlines.
+TrialGuard is a free-first, privacy-first, cross-platform subscription-management web application. It helps people avoid unwanted charges by tracking free trials and recurring subscriptions before renewal or billing deadlines.
 
 ## Current status
 
-Project initialization is complete. This repository currently contains planning and evidence documentation only; application code, dependencies, external services, integrations, deployments, and commits have not been created.
+Project initialization and release scoping are complete. This repository currently contains planning and evidence documentation only; no application code, dependencies, external services, integrations, or deployment have been created.
 
-## Product vision
+## Release strategy
 
-TrialGuard should work well on laptops, phones, and tablets through a responsive Progressive Web Application (PWA). The long-term product may support manual entry, Gmail-assisted detection, pasted-detail extraction, screenshot OCR, browser capture, reminders, calendar integration, cancellation links, duplicate prevention, and privacy-conscious data management.
-
-The initial product will focus on a reliable, manually managed trial and renewal tracker before adding sensitive or operationally complex integrations.
+- **V0.1 — Functional Prototype:** local manual tracking, calculations, cancellation links, duplicate warnings, and a money-at-risk dashboard.
+- **V0.2 — Usable MVP:** authentication, secure cloud storage, cross-device synchronization, Google Calendar integration, reminders that work while the site is closed, export, and deletion.
+- **V0.3 — Intelligent MVP:** authorized Gmail detection, rule-based and pasted-text capture, review workflows, duplicate merging, and feasible browser capture.
+- **V1.0 — Challenge Release:** stable and tested release, synthetic-data demo mode, security/privacy review, CI/CD, public documentation, and authentic challenge evidence.
 
 ## Guiding constraints
 
-- Target zero operating cost for personal usage.
-- No mandatory paid AI APIs.
-- No bank-account access or payment-card storage.
-- Prefer open-source technologies.
-- Start with a modular monolith.
+- Target zero operating cost for personal usage wherever feasible.
+- No mandatory paid AI APIs, bank-account access, or payment-card storage.
+- Prefer open-source technologies and a modular monolith initially.
 - Treat external email and webpage content as untrusted.
+- Preserve a migration path from local V0.1 persistence to cloud-backed V0.2 persistence.
 
 ## Documentation
 
@@ -33,4 +33,4 @@ The initial product will focus on a reliable, manually managed trial and renewal
 
 ## Next recommended task
 
-Resolve MVP decisions around data storage, cross-device synchronization, and reminder delivery; then create an approved technical architecture and implementation plan.
+Create a technical architecture decision record and implementation plan for V0.1 and V0.2, prioritizing migration-safe persistence and reliable closed-site reminder delivery.

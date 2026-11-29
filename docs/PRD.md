@@ -2,92 +2,89 @@
 
 ## Status
 
-Draft for MVP scoping. Items marked **confirmed** originate from the project brief; items marked **proposed** require validation or approval.
+Draft for incremental release planning. **Confirmed** items are product-owner decisions; implementation approaches remain open until architecture decisions are approved.
 
-## 1. Goal
+## Goal
 
-Help an individual prevent unwanted subscription charges by making upcoming free-trial and renewal cancellation deadlines visible and actionable.
+Help an individual prevent unwanted subscription charges by making cancellation deadlines and upcoming charges visible and actionable.
 
-## 2. MVP scope
+## V0.1 — Functional Prototype
 
-### In scope (proposed)
+### Confirmed scope
 
-1. Responsive PWA shell suitable for laptop, phone, and tablet screens.
-2. Manual create, view, edit, and archive/delete workflow for a subscription record.
-3. Record name, price, currency, billing cadence, trial end or next renewal, cancellation buffer, cancellation URL, and notes.
-4. Calculate and display a cancellation deadline from the renewal/trial date and user-selected safety buffer.
-5. Display subscriptions ordered by urgency, including expired/overdue states.
-6. Provide a clearly defined dashboard estimate of money at risk.
-7. Warn before likely duplicate records are created.
-8. Store data privately by default; exact persistence approach is unresolved.
-9. Automated tests for calculation and duplicate-detection domain logic.
+1. Responsive PWA for laptop, phone, and tablet viewports.
+2. Local manual subscription registration and editing.
+3. Free-trial and recurring renewal tracking for monthly, annual, and custom intervals.
+4. Configurable cancellation safety buffer with a 48-hour default.
+5. Cancellation URL and basic duplicate warnings.
+6. Money-at-risk dashboard.
+7. Tested date and reminder calculations.
+8. Persistence boundaries that allow migration to V0.2 cloud storage without unnecessary domain/UI rewriting.
 
-### Explicitly out of scope for the MVP
+### Functional requirements
 
-- Gmail account connection and automatic email detection.
-- Pasted-text AI extraction, screenshot OCR, or a browser extension.
+| ID | Requirement | Status |
+| --- | --- | --- |
+| FR-1 | Users can manually create and edit subscription or trial records. | Confirmed |
+| FR-2 | A record includes name, known price, original currency, cadence, next event date, cancellation buffer, provider deadline when known, cancellation URL, and notes. | Proposed field detail |
+| FR-3 | Monthly, annual, and custom renewal intervals are supported. | Confirmed |
+| FR-4 | The default safety buffer is 48 hours and users can configure it. | Confirmed |
+| FR-5 | An explicit provider cancellation deadline overrides any estimated deadline. | Confirmed |
+| FR-6 | If no provider deadline exists, the product calculates an estimated cancellation deadline. | Confirmed intent; formula open |
+| FR-7 | The dashboard shows approaching and overdue cancellation deadlines. | Proposed detail |
+| FR-8 | The product gives a likely-duplicate warning before save. | Confirmed intent |
+| FR-9 | Money at risk represents potential upcoming charges requiring a user decision. | Confirmed |
+| FR-10 | Unknown prices are visible as unresolved and are never treated as zero. | Confirmed |
+| FR-11 | Original currencies are retained and not silently combined. | Confirmed |
+
+### Proposed domain rules
+
+- Estimated deadline = next billing or trial-end date minus the configured safety buffer, in the applicable timezone, only when no explicit provider deadline exists.
+- Known monetary risks are grouped by original currency; records with unknown prices are shown separately as needing review.
+- Likely duplicates use normalized names plus matching or near-matching dates/cadences; the user makes the final decision.
+- Cancellation links only support user-initiated navigation; TrialGuard never cancels a subscription automatically.
+
+## V0.2 — Usable MVP
+
+### Confirmed scope
+
+- Authentication, secure cloud-backed storage, and cross-device synchronization.
 - Google Calendar integration.
-- Email, SMS, or push reminder delivery guarantees.
-- Cancellation confirmation detection.
-- Bank connections, card data, or automatic cancellation actions.
-- Mandatory paid services or AI APIs.
+- Cancellation reminders that work while the website is closed.
+- Basic data export and deletion.
 
-## 3. Functional requirements
+## V0.3 — Intelligent MVP
 
-| ID | Requirement | Status |
-| --- | --- | --- |
-| FR-1 | Users can manually add a subscription or trial. | Confirmed intent |
-| FR-2 | A record supports a name, monetary amount, currency, cadence, next billing/trial date, cancellation buffer, cancellation reference, and optional notes. | Proposed detail |
-| FR-3 | The product calculates a cancellation deadline using the stored date and configured buffer. | Confirmed intent / proposed formula |
-| FR-4 | Users can edit or remove/archived records. | Proposed |
-| FR-5 | The dashboard highlights approaching and overdue cancellation deadlines. | Proposed |
-| FR-6 | The product warns about likely duplicates before saving. | Confirmed intent |
-| FR-7 | The product provides a money-at-risk view. | Confirmed intent |
-| FR-8 | User data can be retained without payment or banking details. | Confirmed constraint |
+### Confirmed scope
 
-## 4. Non-functional requirements
+- Authorized Gmail detection, rule-based extraction, and smart pasted-text capture.
+- Subscription review inbox, duplicate merging, and cancellation-confirmation detection.
+- Browser-based capture if feasible within the timeline.
 
-| ID | Requirement | Status |
-| --- | --- | --- |
-| NFR-1 | The interface is responsive across laptop, phone, and tablet viewport sizes. | Confirmed intent |
-| NFR-2 | The application is structured as a modular monolith initially. | Confirmed |
-| NFR-3 | The implementation has no mandatory paid AI API. | Confirmed |
-| NFR-4 | Date and timezone behavior is deterministic and tested. | Proposed quality requirement |
-| NFR-5 | Accessible interaction and readable urgency states are supported. | Proposed quality requirement |
-| NFR-6 | All external content is treated as untrusted. | Confirmed |
+## Non-functional and security requirements
 
-## 5. Proposed domain rules requiring approval
+- Modular monolith initially; local storage must be replaceable by V0.2 cloud storage without unnecessary rewrites.
+- Remain free for personal usage wherever feasible; no mandatory paid AI API.
+- Never collect bank credentials or payment-card data.
+- Treat external content as untrusted: validate, constrain, and safely render it; never automatically follow untrusted links.
+- Document consent, scopes, retention, deletion, and revocation before account integrations.
+- Date/timezone behavior must be deterministic and tested; urgency cannot rely on color alone.
 
-- A cancellation deadline equals `next billing or trial end date − safety buffer` in the subscription’s selected timezone.
-- A missing price excludes a record from money-at-risk totals and is visibly identified as incomplete.
-- Money at risk initially means the next known charge amount for active records with a future billing or trial-end event; it excludes taxes, price changes, and unknown fees.
-- A likely duplicate has normalized matching names plus matching or near-matching billing dates/cadences. The user always makes the final save decision.
-- Records are never automatically cancelled; cancellation links are user-initiated navigation only.
+## Acceptance criteria for an implementation-ready V0.1
 
-## 6. Security and privacy requirements
+- A user can create and edit locally stored trial and recurring-subscription records.
+- The 48-hour default buffer is applied and can be changed.
+- Provider deadlines visibly override estimated deadlines.
+- Calculations work for supported cadences and tested date edge cases.
+- Known monetary risk is grouped by original currency and unknown prices are not zero.
+- Likely duplicates are warned about, but users retain the save decision.
+- Automated tests cover date/reminder, money-at-risk, and duplicate rules.
 
-- Never store payment-card data or bank credentials.
-- Minimize collection, storage, and permissions.
-- Encode or safely render user-provided and future external text; do not render arbitrary HTML.
-- Do not follow untrusted links automatically.
-- Document consent, scopes, retention, and deletion behavior before adding integrations.
-- Avoid logging personal subscription data in production diagnostics.
+## Open decisions
 
-## 7. Acceptance criteria for an implementation-ready MVP
-
-- A user can add, edit, and remove/archive a manually entered free trial or recurring subscription.
-- The displayed cancellation deadline changes correctly when the event date or buffer changes.
-- Urgent and overdue records are visually distinguishable without relying only on color.
-- A likely duplicate warning appears for defined duplicate conditions.
-- The money-at-risk definition is visible in the product and matches its calculation.
-- Automated tests cover core calculations, edge dates, and duplicate rules.
-- No application workflow requests financial-account access or card details.
-
-## 8. Open decisions
-
-1. Local-only persistence versus optional account-backed synchronization.
-2. Supported currencies, locale behavior, and exchange-rate treatment.
-3. Required reminder mechanism and reliability expectations.
-4. Exact timezone model: user profile timezone, per-record timezone, or both.
-5. Archive versus permanent deletion behavior and data export/import needs.
-6. Initial deployment choice and its privacy implications.
+1. V0.2 authentication, cloud storage, and synchronization provider/architecture.
+2. Closed-site reminder mechanism, platform support, and reliable-delivery wording.
+3. Calendar scopes, account consent, calendar selection, event updates, and revocation.
+4. Exact timezone model and custom-interval representation.
+5. Currency display/locales and whether optional conversion is ever allowed.
+6. Archive/deletion semantics, export format, deployment, and data-retention policy.

@@ -5,6 +5,7 @@ Record factual project work here as it occurs. Do not add planned work as comple
 | Date | Work performed | Artifacts changed | Verification | Model / reasoning notes |
 | --- | --- | --- | --- | --- |
 | 2026-11-29 | Inspected empty initialized Git workspace; analyzed product scope, ambiguity, risks, MVP boundary, and documentation plan. After user approval, created initial repository documentation and evidence templates. | `AGENTS.md`, `README.md`, `docs/`, `evidence/`, `.gitignore` | Repository inspection only; no application tests exist or were run. | Primary engineering agent used; exact model and reasoning-effort metadata not independently recorded here. |
+| 2026-11-29 | Product owner approved an incremental release strategy and clarified V0.1, V0.2, V0.3, and V1.0 scope; confirmed cross-device sync and closed-site reminders for V0.2 plus domain, currency, privacy, and migration rules. Updated existing planning and evidence documents without application implementation. | `README.md`, `docs/PRODUCT_BRIEF.md`, `docs/PRD.md`, `docs/ROADMAP.md`, `evidence/CHALLENGE_REQUIREMENTS.md`, `evidence/CODEX_LOG.md`, `evidence/EVIDENCE_PACK.md` | Documentation consistency review; no application tests, dependencies, services, or deployments were created or run. | Primary engineering agent used; exact model and reasoning-effort metadata not independently recorded here. |
 
 ## Logging rules
 

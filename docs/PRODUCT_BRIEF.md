@@ -2,63 +2,64 @@
 
 ## Problem
 
-People often begin free trials or recurring subscriptions on different devices and forget to cancel before a charge occurs. Existing information is fragmented across inboxes, webpages, calendars, and devices.
+People begin free trials and recurring subscriptions across devices, then miss cancellation windows because the information is fragmented across inboxes, webpages, calendars, and devices.
 
 ## Product vision
 
-TrialGuard is a responsive, privacy-first PWA that gives a person one place to record, review, and act on upcoming subscription deadlines. It should help people prevent unwanted charges without collecting banking credentials or requiring a native app per operating system.
+TrialGuard is a responsive, privacy-first PWA that gives an individual one place to track upcoming charges and cancellation deadlines. It avoids bank credentials and payment-card storage, and should work on laptops, phones, and tablets without native apps per operating system.
 
-## Target user
+## Confirmed product-owner requirements
 
-The initial target user is an individual who starts free trials and recurring subscriptions, wants advance notice before a charge, and prefers a low-cost, privacy-conscious tool that works across common device types.
+- Responsive cross-platform PWA and cross-device synchronization are separate requirements.
+- Manual subscription registration and editing are required.
+- Free-trial and recurring-renewal tracking are required, including monthly, annual, and custom intervals.
+- The default cancellation safety buffer is 48 hours and is configurable.
+- Explicit provider cancellation deadlines take precedence over estimated deadlines.
+- Money at risk means potential upcoming charges requiring a user decision.
+- Unknown prices are not zero; original currencies are retained and never silently combined.
+- Cross-device synchronization and reminders that work while the website is closed are required for V0.2.
+- No bank credentials or payment-card details will be collected.
+- The product remains free for personal usage wherever feasible, prefers open source, and has no mandatory paid AI API.
+- The initial architecture is a modular monolith with a migration path from local to cloud persistence.
+- Email, webpage, pasted, OCR, and extension content are untrusted input.
 
-## Confirmed product requirements
+## Approved incremental releases
 
-- The product is intended to be a cross-platform responsive PWA.
-- Users need a way to register subscriptions manually.
-- The product should track free-trial and recurring-renewal deadlines.
-- Users should be able to set cancellation safety buffers.
-- No bank account access or payment-card storage is permitted.
-- The product should prefer open-source technology and avoid mandatory paid AI APIs.
-- The initial architecture should be a modular monolith.
-- External email and webpage content must be treated as untrusted.
+### V0.1 — Functional Prototype
 
-## Proposed future capabilities
+- Responsive PWA, manual registration/editing, and local persistence.
+- Trial and renewal tracking, configurable buffers, cancellation URL, money-at-risk dashboard, and basic duplicate warnings.
+- Tested date and reminder calculations.
 
-These are product ideas, not approved MVP commitments:
+### V0.2 — Usable MVP
 
-- Gmail-based subscription detection after explicit authorization.
-- Smart extraction of pasted subscription details.
-- Screenshot OCR.
-- Browser extension capture from subscription pages.
-- Subscription review inbox and duplicate prevention.
-- Google Calendar integration and actionable reminders.
-- Direct cancellation links and cancellation-confirmation detection.
-- Money-at-risk dashboard and integration-health monitoring.
+- Everything in V0.1.
+- Authentication, secure cloud-backed storage, and cross-device synchronization.
+- Google Calendar integration and cancellation reminders that work while the website is closed.
+- Basic data export and deletion.
 
-## Proposed MVP outcome
+### V0.3 — Intelligent MVP
 
-A person can manually add and manage subscriptions, see time-sensitive trial/renewal deadlines and an explicitly defined money-at-risk estimate, configure a cancellation buffer, and retain a cancellation link or note. The experience is responsive and private by default.
+- Everything in V0.2.
+- Authorized Gmail detection, rule-based extraction, smart pasted-text capture, review inbox, duplicate merging, and cancellation-confirmation detection.
+- Browser-based capture only if feasible within the timeline.
 
-## Success signals (proposed)
+### V1.0 — Challenge Release
 
-- A user can record a free trial in a few minutes without an external account connection.
-- Upcoming cancellation deadlines are clear and timezone-correct.
-- Duplicate entries are warned about before being saved.
-- Core calculations are covered by automated tests when implementation begins.
+- Stable tested functionality, a public deployment or runnable release, and synthetic-data demo mode.
+- Security/privacy review, CI/CD automation, public GitHub documentation, and a complete authentic Codex Evidence Pack.
 
-## Non-goals for the first MVP
+## V0.1 non-goals
 
-- Financial-account aggregation, payment processing, or payment-card storage.
-- Gmail scanning, OCR, browser extension capture, and AI extraction.
-- Automatic cancellation of subscriptions.
-- Required cloud account, paid service, or paid AI API.
+- Authentication, cloud persistence, cross-device synchronization, Google Calendar, and closed-site reminders.
+- Gmail scanning, browser capture, OCR, and smart extraction.
+- Automatic cancellation, financial-account aggregation, payment processing, or card storage.
 
-## Open questions
+## Implementation uncertainties
 
-- Does “cross-platform” require data synchronization across devices in the MVP, or browser compatibility only?
-- Must reminders fire when the PWA is closed, and which platforms are essential?
-- What is the canonical definition of money at risk?
-- Which renewal cadences beyond monthly and annual are required at launch?
-- Is local-only storage acceptable initially, and what export/import capability is required?
-- Which deployment option meets the zero-operating-cost target without weakening privacy?
+- Authentication, secure cloud-storage, and synchronization design for V0.2.
+- Closed-site reminder mechanisms, supported platforms, and reliability guarantees.
+- Calendar scopes, consent, revocation, and event lifecycle.
+- Custom renewal representation, timezone policy, export format, and deletion guarantees.
+- Presentation of multiple currencies and unknown-price records.
+- Zero-cost deployment approach consistent with privacy.

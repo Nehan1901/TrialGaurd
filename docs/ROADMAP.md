@@ -1,48 +1,49 @@
 # TrialGuard Roadmap
 
-## Roadmap status
+## Status
 
-This is a proposed sequence, not a delivery commitment. Dates and official challenge lifecycle stages are intentionally omitted until confirmed.
+This approved release sequence has no delivery dates yet. Official challenge lifecycle-stage names remain unknown and are intentionally not invented here.
 
-## Phase 0 — Discovery and project foundation
+## Phase 0 — Foundation
 
-- Establish product brief, PRD, risk register, repository rules, and evidence templates.
-- Resolve MVP decisions for storage, sync, reminders, money-at-risk, and timezone behavior.
-- Define technical architecture and a tested implementation plan.
+- Maintain product, requirements, risk, repository, and evidence documentation.
+- Create architecture decisions and an implementation plan for V0.1 and V0.2.
+- Resolve V0.2 identity, secure storage, sync, closed-site reminders, timezone, and calendar decisions.
 
-## Phase 1 — Manual tracking MVP
+## V0.1 — Functional Prototype
 
-- Build the responsive PWA foundation.
-- Implement local/private subscription record management.
-- Implement trial/renewal calculations, safety buffers, urgency views, and duplicate warnings.
-- Implement and test money-at-risk calculation after its definition is approved.
-- Add data export/import only if accepted during architecture planning.
+- Build responsive PWA foundations and local subscription editing.
+- Implement monthly, annual, and custom renewal tracking; provider deadlines; 48-hour configurable buffers; cancellation URLs; urgency views; and duplicate warnings.
+- Implement separate original-currency money-at-risk views with unknown-price review states.
+- Test core date and reminder calculations.
+- Preserve a persistence adapter boundary for V0.2 migration.
 
-## Phase 2 — Reliability and user experience
+## V0.2 — Usable MVP
 
-- Improve offline behavior and accessibility.
-- Evaluate platform-appropriate reminder mechanisms.
-- Add integration-health and data-quality indicators only where applicable.
-- Establish a runnable release or live deployment path consistent with cost and privacy constraints.
+- Add authentication, secure cloud storage, and cross-device synchronization.
+- Add Google Calendar integration with documented consent, scopes, revocation, and event behavior.
+- Add cancellation reminders that work while the website is closed, with verified platform limitations.
+- Add basic export/deletion, offline improvements, and accessibility refinement.
 
-## Phase 3 — Assisted capture (separately approved)
+## V0.3 — Intelligent MVP
 
-- Evaluate pasted-detail extraction using optional, non-mandatory tooling.
-- Evaluate client-side or open-source OCR with privacy and device-performance review.
-- Prototype a browser extension only after defining its permission and trust boundary.
+- Add authorized Gmail detection through a review inbox.
+- Add rule-based extraction and smart pasted-text capture with untrusted-input boundaries.
+- Add duplicate merging and cancellation-confirmation detection.
+- Add browser-based capture only if timeline, permission, and security review allow it.
 
-## Phase 4 — Account integrations (separately approved)
+## V1.0 — Challenge Release
 
-- Threat-model Gmail access, consent, OAuth scopes, storage, and revocation.
-- Build a review inbox rather than directly importing external findings as trusted records.
-- Evaluate calendar integration and cancellation-confirmation detection.
+- Stabilize and test supported functionality.
+- Provide a public deployment or runnable release and synthetic-data demo mode.
+- Complete privacy/security review, CI/CD, public documentation, and authentic evidence pack.
 
 ## Decision gates
 
 | Gate | Required decision | Why it matters |
 | --- | --- | --- |
-| MVP architecture | Local-only versus synchronized data | Affects identity, storage, privacy, and cross-device claims. |
-| Reminder design | In-app only versus background notifications/calendar | Determines reliability and platform scope. |
-| Data rules | Money-at-risk, timezones, cadence, deletion | Determines user-visible correctness. |
-| Release path | Static/local distribution versus hosted deployment | Determines operating cost and challenge runnable-release evidence. |
-| Integration expansion | Gmail/OCR/extension approval | Introduces sensitive permissions and untrusted-input risks. |
+| V0.1 architecture | Local data model and persistence adapter | Enables a controlled V0.2 migration. |
+| V0.2 architecture | Authentication, cloud storage, and synchronization design | Synchronization is required, but provider/privacy design is open. |
+| V0.2 reminders | Closed-site delivery mechanism and platform scope | Required capability with platform-specific constraints. |
+| Data rules | Timezones, custom cadence, currencies, export, deletion | Determines user-visible correctness. |
+| Release path | Hosting/runnable release and CI/CD approach | Determines cost, privacy, and challenge evidence. |
