@@ -14,8 +14,11 @@ const recovery = {
   storage_unavailable: "retry_storage",
 } as const;
 export type ErrorCode = keyof typeof recovery;
+export type StorageRecovery = "enable_storage" | "retry_transaction" | "free_storage" | "close_other_tabs" |
+  "reload_app" | "update_app" | "review_local_data";
+export type Recovery = typeof recovery[ErrorCode] | StorageRecovery;
 export class DomainError extends Error {
-  readonly recovery;
+  readonly recovery: Recovery;
   constructor(readonly code: ErrorCode, readonly field?: string,
     readonly currentRevision?: Revision, readonly matches?: DuplicateMatch[]) {
     super(code);

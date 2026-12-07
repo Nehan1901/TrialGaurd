@@ -4,7 +4,7 @@ TrialGuard is a free-first, privacy-first, cross-platform subscription-managemen
 
 ## Current status
 
-TG-009 provides a runnable Index preview with 24 synthetic subscriptions, an overview, searchable directory, dossier pages, a local form preview and appearance settings. TG-010 adds a tested TypeScript domain engine for deadlines, recurrence, lifecycle, reminders and exact money summaries. The preview still uses synthetic data. Persistent saving and offline reload are upcoming work.
+TG-009 provides a runnable Index preview with 24 synthetic subscriptions, an overview, searchable directory, dossier pages, a local form preview and appearance settings. TG-010 adds a tested TypeScript domain engine for deadlines, recurrence, lifecycle, reminders and exact money summaries. TG-011 adds a browser-tested IndexedDB repository with separate personal and demo datasets. The Index preview still uses synthetic records.
 
 ## Run locally
 
@@ -64,7 +64,8 @@ Playwright launches the production build on loopback port 3100.
 - [TG-008C design approval](evidence/TG-008C_INDEX_DESIGN.md)
 - [TG-009 scaffold and verification](evidence/TG-009_APPLICATION_SHELL.md)
 - [TG-010 domain engine and verification](evidence/TG-010_DOMAIN_ENGINE.md)
+- [TG-011 local persistence and verification](evidence/TG-011_INDEXEDDB.md)
 
 ## Next implementation slice
 
-TG-011 implements the IndexedDB adapter for the [application transaction contract](src/application/contracts.ts). The first end-to-end acceptance case is a short trial that can be entered, reviewed, saved and reopened offline.
+TG-012 connects the Index form, dossier and dashboard to the [local repository](src/adapters/indexeddb/repository.ts). Its first flow is entering a short trial, reviewing the deadline, saving and reopening the same occurrence after reload.

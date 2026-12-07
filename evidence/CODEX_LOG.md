@@ -27,6 +27,10 @@ Inspected the TG-009 working tree on `main` at `beb5604`. The application shell,
 
 After dependency approval, implemented the deterministic domain functions, application commands, read queries and typed repository contract. Added 93 tests. The full 103-test suite passed under two host timezones. Lint, strict type checking, the production build and 13 Chromium regressions passed. [Files, commands, decisions and TG-011 handoff](TG-010_DOMAIN_ENGINE.md).
 
+## TG-011 implementation · December 6, 2026
+
+Implemented version 1 of the IndexedDB repository for the existing application commands. Verified the TG-010 baseline, reload, atomic rollback, two-tab conflicts, blocked upgrades and dataset isolation. Lint, strict type checking, 107 unit tests, the production build and 25 Chromium tests passed. Quota recovery was fault-injected. [Files, commands, limitations and TG-012 handoff](TG-011_INDEXEDDB.md).
+
 ## Logging rules
 
 - Use the date in the project owner’s local timezone when known.

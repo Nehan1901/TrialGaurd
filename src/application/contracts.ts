@@ -7,7 +7,7 @@ import type { Reminder } from "../domain/reminders";
 import { draftSchema, patchSchema } from "../domain/subscriptions";
 import { preferencesCommand, type Settings } from "../domain/preferences";
 import { id, instant, revision, slotName, type Id, type Instant, type Revision, type Zone } from "../domain/values";
-import type { DuplicateMatch, ErrorCode } from "../domain/errors";
+import type { DuplicateMatch, ErrorCode, Recovery } from "../domain/errors";
 
 const envelope = { commandId: id, id };
 const existing = { ...envelope, expectedRevision: revision };
@@ -52,7 +52,13 @@ export interface Repository {
   // change inside one transaction. Resolve the result only after commit.
   transact(decide: (snapshot: Snapshot) => Decision): Promise<Outcome>;
 }
+// The dataset identity and the records are read from one consistent snapshot.
+export interface LocalSnapshot extends Snapshot { datasetId: Id }
+export interface LocalRepository extends Repository {
+  read(): Promise<LocalSnapshot>;
+  close(): void;
+}
 export interface Environment { now(): Instant; nextId(): Id; comparisonZone: Zone }
 export type Result<T> = { ok: true; value: T } | { ok: false; error: {
-  code: ErrorCode; field?: string; recovery: string; currentRevision?: Revision; matches?: DuplicateMatch[];
+  code: ErrorCode; field?: string; recovery: Recovery; currentRevision?: Revision; matches?: DuplicateMatch[];
 } };
