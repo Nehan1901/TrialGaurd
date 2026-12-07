@@ -1,0 +1,91 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque/latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Literata;
+  src: url("/fonts/literata/latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #F6F4E9;
+  --surface: #FFFEF5;
+  --accent: #24533D;
+  --ink: #192E23;
+  --muted: #536352;
+  --line: #788476;
+  --urgent: #843E34;
+  --attention: #6C5100;
+  --success: #246342;
+  --focus: #4E458C;
+  --tint: #DBE7C6;
+  --font-ui: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-editorial: Literata, Georgia, serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #202B22;
+  --surface: #29352B;
+  --accent: #C2DFA6;
+  --ink: #F3F6E7;
+  --muted: #C5CDB7;
+  --line: #92A08E;
+  --urgent: #FFBAAD;
+  --attention: #ECD38B;
+  --success: #A3DFB6;
+  --focus: #D9C1FF;
+  --tint: #354735;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --canvas: #202B22;
+    --surface: #29352B;
+    --accent: #C2DFA6;
+    --ink: #F3F6E7;
+    --muted: #C5CDB7;
+    --line: #92A08E;
+    --urgent: #FFBAAD;
+    --attention: #ECD38B;
+    --success: #A3DFB6;
+    --focus: #D9C1FF;
+    --tint: #354735;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 1rem/1.5 var(--font-ui);
+}
+
+h1, h2, h3, p, dl, dd, ul { margin: 0; }
+h1, h2, h3 { line-height: 1.05; letter-spacing: -0.035em; overflow-wrap: anywhere; }
+h1, h2 { text-wrap: balance; }
+a, button, label:has(input[type="radio"]) { touch-action: manipulation; }
+[id] { scroll-margin-block-start: 0.75rem; }
+h1 { font-size: clamp(2.25rem, 1.6rem + 3vw, 4.25rem); font-weight: 720; }
+h2 { font-size: clamp(1.4rem, 1.18rem + 0.55vw, 1.85rem); font-weight: 700; }
+h3 { font-size: 1.2rem; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+input, select, button { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+time, data { font-variant-numeric: lining-nums tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

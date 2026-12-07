@@ -1,0 +1,288 @@
+[
+  {
+    "id": "fraunces",
+    "family": "Fraunces",
+    "familyVersion": "v38",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "variable": true,
+    "subsets": [
+      "latin",
+      "latin-ext",
+      "vietnamese"
+    ],
+    "license": "OFL-1.1",
+    "package": "@fontsource-variable/fraunces",
+    "version": "5.3.0",
+    "source": "https://registry.npmjs.org/@fontsource-variable/fraunces/-/fraunces-5.3.0.tgz",
+    "file": "files/fraunces-latin-wght-normal.woff2",
+    "bytes": 36620,
+    "sha256": "7f9d191d999336d3b9790afa72e1358e50a13b06d4f289341e92a311967a80f9"
+  },
+  {
+    "id": "source-sans-3",
+    "family": "Source Sans 3",
+    "familyVersion": "v20",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "variable": true,
+    "subsets": [
+      "cyrillic",
+      "cyrillic-ext",
+      "greek",
+      "greek-ext",
+      "latin",
+      "latin-ext",
+      "vietnamese"
+    ],
+    "license": "OFL-1.1",
+    "package": "@fontsource-variable/source-sans-3",
+    "version": "5.3.1",
+    "source": "https://registry.npmjs.org/@fontsource-variable/source-sans-3/-/source-sans-3-5.3.1.tgz",
+    "file": "files/source-sans-3-latin-wght-normal.woff2",
+    "bytes": 28872,
+    "sha256": "19143dca075972bc84e3fd9eab7416dd40cc565dccb2435a044bdfabe060c7d5"
+  },
+  {
+    "id": "barlow-condensed",
+    "family": "Barlow Condensed",
+    "familyVersion": "v13",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "variable": false,
+    "subsets": [
+      "latin",
+      "latin-ext",
+      "vietnamese"
+    ],
+    "license": "OFL-1.1",
+    "package": "@fontsource/barlow-condensed",
+    "version": "5.3.0",
+    "source": "https://registry.npmjs.org/@fontsource/barlow-condensed/-/barlow-condensed-5.3.0.tgz",
+    "file": "files/barlow-condensed-latin-600-normal.woff2",
+    "bytes": 22308,
+    "sha256": "215a93c696f442034a46fbb382958f753fda60e30490683aeea6b235fcbb2b66"
+  },
+  {
+    "id": "ibm-plex-sans",
+    "family": "IBM Plex Sans",
+    "familyVersion": "v23",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "variable": true,
+    "subsets": [
+      "cyrillic",
+      "cyrillic-ext",
+      "greek",
+      "latin",
+      "latin-ext",
+      "vietnamese"
+    ],
+    "license": "OFL-1.1",
+    "package": "@fontsource-variable/ibm-plex-sans",
+    "version": "5.3.0",
+    "source": "https://registry.npmjs.org/@fontsource-variable/ibm-plex-sans/-/ibm-plex-sans-5.3.0.tgz",
+    "file": "files/ibm-plex-sans-latin-wght-normal.woff2",
+    "bytes": 45712,
+    "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+  },
+  {
+    "id": "bricolage-grotesque",
+    "family": "Bricolage Grotesque",
+    "familyVersion": "v9",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800
+    ],
+    "variable": true,
+    "subsets": [
+      "latin",
+      "latin-ext",
+      "vietnamese"
+    ],
+    "license": "OFL-1.1",
+    "package": "@fontsource-variable/bricolage-grotesque",
+    "version": "5.3.0",
+    "source": "https://registry.npmjs.org/@fontsource-variable/bricolage-grotesque/-/bricolage-grotesque-5.3.0.tgz",
+    "file": "files/bricolage-grotesque-latin-wght-normal.woff2",
+    "bytes": 41344,
+    "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+  },
+  {
+    "id": "literata",
+    "family": "Literata",
+    "familyVersion": "v40",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "variable": true,
+    "subsets": [
+      "cyrillic",
+      "cyrillic-ext",
+      "greek",
+      "greek-ext",
+      "latin",
+      "latin-ext",
+      "vietnamese"
+    ],
+    "license": "OFL-1.1",
+    "package": "@fontsource-variable/literata",
+    "version": "5.3.0",
+    "source": "https://registry.npmjs.org/@fontsource-variable/literata/-/literata-5.3.0.tgz",
+    "file": "files/literata-latin-wght-normal.woff2",
+    "bytes": 52496,
+    "sha256": "9adbeac5b167fe5ad6c49d9e29aa0c76e2f1bb3b46bf4ebf12a9eca7d3525384"
+  },
+  {
+    "id": "newsreader",
+    "family": "Newsreader",
+    "familyVersion": "v26",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800
+    ],
+    "variable": true,
+    "subsets": [
+      "latin",
+      "latin-ext",
+      "vietnamese"
+    ],
+    "license": "OFL-1.1",
+    "package": "@fontsource-variable/newsreader",
+    "version": "5.3.0",
+    "source": "https://registry.npmjs.org/@fontsource-variable/newsreader/-/newsreader-5.3.0.tgz",
+    "file": "files/newsreader-latin-wght-normal.woff2",
+    "bytes": 58084,
+    "sha256": "62981321d9a3cc7a61a73792729043703fd6112da86e8ec848bb57f088578757"
+  },
+  {
+    "id": "atkinson-hyperlegible-next",
+    "family": "Atkinson Hyperlegible Next",
+    "familyVersion": "v7",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800
+    ],
+    "variable": true,
+    "subsets": [
+      "latin",
+      "latin-ext"
+    ],
+    "license": "OFL-1.1",
+    "package": "@fontsource-variable/atkinson-hyperlegible-next",
+    "version": "5.3.0",
+    "source": "https://registry.npmjs.org/@fontsource-variable/atkinson-hyperlegible-next/-/atkinson-hyperlegible-next-5.3.0.tgz",
+    "file": "files/atkinson-hyperlegible-next-latin-wght-normal.woff2",
+    "bytes": 33996,
+    "sha256": "18b2a1a39a2fa298b0ba5390aca68462669826c90925656f1c1f6796e0e1bbaf"
+  },
+  {
+    "id": "archivo",
+    "family": "Archivo",
+    "familyVersion": "v25",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "variable": true,
+    "subsets": [
+      "latin",
+      "latin-ext",
+      "vietnamese"
+    ],
+    "license": "OFL-1.1",
+    "package": "@fontsource-variable/archivo",
+    "version": "5.3.0",
+    "source": "https://registry.npmjs.org/@fontsource-variable/archivo/-/archivo-5.3.0.tgz",
+    "file": "files/archivo-latin-wght-normal.woff2",
+    "bytes": 34928,
+    "sha256": "8f704806dbedeaaeca334b11ec348bc3ac3a439d6431544b3afb54f534ee4967"
+  },
+  {
+    "id": "space-grotesk",
+    "family": "Space Grotesk",
+    "familyVersion": "v22",
+    "weights": [
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "variable": true,
+    "subsets": [
+      "latin",
+      "latin-ext",
+      "vietnamese"
+    ],
+    "license": "OFL-1.1",
+    "package": "@fontsource-variable/space-grotesk",
+    "version": "5.3.0",
+    "source": "https://registry.npmjs.org/@fontsource-variable/space-grotesk/-/space-grotesk-5.3.0.tgz",
+    "file": "files/space-grotesk-latin-wght-normal.woff2",
+    "bytes": 22288,
+    "sha256": "0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d"
+  }
+]

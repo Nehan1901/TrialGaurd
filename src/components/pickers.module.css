@@ -1,0 +1,146 @@
+.field { min-width: 0; }
+
+.trigger, .dateInput {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  margin-top: 0.22rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.trigger {
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+
+.trigger span { overflow-wrap: anywhere; }
+.trigger svg, .dateInput button svg { flex: none; color: var(--accent); }
+.trigger:hover, .dateInput button:hover { background: var(--tint); }
+
+.dateInput input[type="text"] {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  min-height: 42px;
+  padding: 0.45rem 0.65rem;
+  color: var(--ink);
+  border: 0;
+  background: transparent;
+}
+.dateInput input:focus-visible { outline-offset: -3px; }
+.dateInput button {
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--line);
+  border-radius: 0 0.2rem 0.2rem 0;
+  background: transparent;
+}
+.error { color: var(--urgent); font-size: 0.875rem; }
+
+.popover {
+  width: min(21rem, calc(100% - 2rem));
+  max-height: min(26rem, calc(100dvh - 2rem));
+  padding: 0.45rem;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 0.3rem 0.85rem 0.45rem 0.45rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 4px 5px 0 var(--tint), 4px 5px 0 1px var(--line);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 761px) {
+  @supports (position-area: block-end span-inline-start) {
+    .popover {
+      position-area: block-end span-inline-start;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      inset: auto;
+      margin: 0.35rem 0;
+    }
+  }
+}
+
+.menuHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-inline-start: 0.4rem;
+}
+.close {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--accent);
+  font-size: 1.35rem;
+}
+.close:hover { background: var(--tint); }
+
+.filter {
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 0.35rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  background: var(--canvas);
+  color: var(--ink);
+}
+.filter::placeholder, .dateInput input::placeholder { color: var(--muted); opacity: 1; }
+.options { max-height: min(16rem, 50dvh); padding: 0.15rem; overflow: auto; overscroll-behavior: contain; list-style: none; }
+.options li { content-visibility: auto; contain-intrinsic-block-size: auto 44px; }
+
+.options button, .calendar button {
+  min-height: 44px;
+  margin: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--ink);
+  touch-action: manipulation;
+}
+
+.options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.options button small { display: block; color: var(--muted); font-size: 0.8rem; }
+.options button:hover, .options button[aria-pressed="true"], .calendar button:not(:disabled):hover { background: var(--tint); }
+.options button:focus-visible, .calendar button:focus-visible { outline-offset: -3px; }
+.check { color: var(--accent); font-weight: 750; }
+.noMatches { padding: 0.55rem; color: var(--muted); }
+
+.calendar { width: min(24rem, calc(100% - 1.5rem)); padding: 0.4rem; font-variant-numeric: lining-nums tabular-nums; }
+.calendarHeader { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; }
+.calendarHeader button { color: var(--accent); font-size: 1.6rem; line-height: 1; }
+.calendar button:disabled { opacity: 0.55; cursor: default; }
+.days { width: 100%; border-spacing: 0; table-layout: fixed; text-align: center; }
+.days th { padding-block: 0.25rem; color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+.days td { padding: 0; }
+.days button { width: 100%; padding-inline: 0; }
+.days button[aria-current="date"] { text-decoration: underline; text-underline-offset: 0.22em; }
+.days button[aria-pressed="true"], .days button[aria-pressed="true"]:hover { background: var(--accent); color: var(--surface); }
+.calendarFooter { display: flex; justify-content: space-between; margin-top: 0.4rem; border-top: 1px solid var(--line); }
+.calendarFooter button { padding-inline: 0.6rem; color: var(--accent); font-weight: 650; }
