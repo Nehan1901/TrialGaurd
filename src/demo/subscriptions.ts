@@ -1,26 +1,7 @@
+import type { Subscription } from "../local/file-list";
+export { decisionRecords, searchSubscriptions } from "../local/file-list";
 export const demoZone = "America/Los_Angeles";
 export const demoDate = "Wednesday, December 2, 2026";
-
-export const intents = [
-  "Decide before renewal",
-  "Cancel before renewal",
-  "Continue subscription",
-] as const;
-
-export type Subscription = {
-  id: string;
-  name: string;
-  category: string;
-  kind: "Free trial" | "Subscription";
-  price: string | null;
-  cadence: string | null;
-  intent: (typeof intents)[number];
-  action: string | null;
-  cutoff: string | null;
-  renewal: string | null;
-  decision?: "Decide by" | "Cancel by";
-  actionBasis?: string;
-};
 
 const fixtureDate = (day: number, time = "12:00") =>
   `2026-12-${String(day).padStart(2, "0")}T${time}:00-08:00`;
@@ -139,20 +120,6 @@ export const subscriptions: Subscription[] = [
     actionBasis: "48 hours before renewal",
   })),
 ];
-
-export function searchSubscriptions(records: readonly Subscription[], query: string) {
-  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  return records.filter((record) => {
-    const searchable = `${record.name} ${record.category} ${record.kind}`.toLowerCase();
-    return terms.every((term) => searchable.includes(term));
-  });
-}
-
-export function decisionRecords(records: readonly Subscription[]) {
-  return records
-    .filter((record): record is Subscription & { action: string } => Boolean(record.decision && record.action))
-    .sort((first, second) => Date.parse(first.action) - Date.parse(second.action));
-}
 
 const dayFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: demoZone,

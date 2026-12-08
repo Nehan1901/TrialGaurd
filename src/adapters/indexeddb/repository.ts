@@ -1,6 +1,8 @@
-import type { Aggregate, Change, Decision, LocalRepository, LocalSnapshot, Snapshot } from "../../application/contracts";
+import { reconcileDue } from "../../application/commands";
+import { checkpoint,recordKeys } from "../../local/portable";
+import type { Aggregate, Change, Decision, Environment, LocalRepository, LocalSnapshot, Snapshot } from "../../application/contracts";
 import { DomainError, expectRevision, validate } from "../../domain/errors";
-import { settingsSchema } from "../../domain/preferences";
+import { defaultSettings, settingsSchema } from "../../domain/preferences";
 import type { Id } from "../../domain/values";
 import { databaseNames, initialize, openDatabase, singleton, storageFailure, StorageError, stores,
   verifySchema, version, type Namespace } from "./database";
@@ -58,9 +60,9 @@ function requireChange(valid: unknown): asserts valid {
 }
 function cycles(record: Aggregate) { return [...record.closed, record.current]; }
 
-function putRecord(tx: IDBTransaction, before: Aggregate | undefined, next: Aggregate) {
+function putRecord(tx: IDBTransaction, before: Aggregate | undefined, next: Aggregate, restoring = false) {
   const sub = next.subscription;
-  requireChange(sub.revision === (before?.subscription.revision ?? 0) + 1);
+  requireChange(restoring && !before || sub.revision === (before?.subscription.revision ?? 0) + 1);
   const subscriptions = tx.objectStore("subscriptions");
   if (before) subscriptions.put(sub);
   else subscriptions.add(sub);
@@ -85,7 +87,7 @@ function putRecord(tx: IDBTransaction, before: Aggregate | undefined, next: Aggr
   requireChange(next.events.length >= retained.length);
   next.events.forEach((e, position) => {
     if (position < retained.length) { requireChange(equal(retained[position], e)); return; }
-    requireChange(e.revision === sub.revision);
+    requireChange(restoring || e.revision === sub.revision);
     const { revision, ...fields } = e;
     events.add({ ...fields, atRevision: revision, position });
   });
@@ -135,6 +137,33 @@ function persist(tx: IDBTransaction, snapshot: LocalSnapshot, change: Change) {
 export async function openLocalRepository(namespace: Namespace, onVersionChange?: () => void): Promise<LocalRepository> {
   if (namespace !== "personal" && namespace !== "demo") throw new DomainError("invalid_input", "namespace");
   const db = await openDatabase(databaseNames[namespace], version, initialize);
+  return connect(db, onVersionChange);
+}
+
+// Only the demo database can be initialized or reset with fixtures. Reset rewrites
+// the entire demo in one transaction and uses fresh IDs to fence stale record edits.
+export async function openDemoRepository(seed: (settings: Snapshot["settings"]) => Aggregate[], reset: boolean, onVersionChange: () => void) {
+  let created = false;
+  const db = await openDatabase(databaseNames.demo, version, (db, tx, oldVersion) => {
+    initialize(db, tx, oldVersion);
+    for (const record of seed(defaultSettings())) putRecord(tx, undefined, validateRecord(record));
+    created = true;
+  });
+  const repo = connect(db, onVersionChange);
+  if (reset && !created) {
+    try {
+      await transaction(db, "readwrite", (tx, snapshot) => {
+        for (const name of ["subscriptions", "renewalOccurrences", "subscriptionEvents", "reminders"]) tx.objectStore(name).clear();
+        const settings = validate(settingsSchema, { ...defaultSettings(), revision: snapshot.settings.revision + 1 });
+        tx.objectStore("userPreferences").put(settings, singleton);
+        for (const record of seed(settings)) putRecord(tx, undefined, validateRecord(record));
+      });
+    } catch (error) { repo.close(); throw error; }
+  }
+  return repo;
+}
+
+function connect(db: IDBDatabase, onVersionChange?: () => void): LocalRepository {
   let closed = false;
   function close() { closed = true; db.close(); }
   db.onversionchange = () => { close(); onVersionChange?.(); };
@@ -158,4 +187,35 @@ export async function openLocalRepository(namespace: Namespace, onVersionChange?
       });
     },
   };
+}
+
+// Personal maintenance always checks the destination again inside the write lock.
+export async function maintainPersonal(expected: string, operation:
+  {kind:"clear"} | {kind:"restore"; records: Aggregate[]; preferences?: Snapshot["settings"]}, env: Environment) {
+  const db = await openDatabase(databaseNames.personal, version, initialize);
+  try {
+    verifySchema(db);
+    await transaction(db,"readwrite",(tx, snapshot)=>{
+      if (checkpoint(snapshot)!==expected) throw new DomainError("revision_conflict");
+      if (operation.kind==="clear") {
+        for (const store of stores) tx.objectStore(store).clear();
+        tx.objectStore("meta").add({datasetId:crypto.randomUUID()},singleton);
+        tx.objectStore("userPreferences").add({...defaultSettings(),revision:snapshot.settings.revision+1},singleton);
+      } else {
+        const keys = new Set(snapshot.records.flatMap(recordKeys));
+        for (const candidate of operation.records) {
+          const record = validateRecord(candidate);
+          for (const key of recordKeys(record)) {
+            if (keys.has(key)) throw new DomainError("command_conflict");
+            keys.add(key);
+          }
+          putRecord(tx,undefined,record,true);
+          const due = reconcileDue({settings:snapshot.settings,records:[record]},record.subscription.id,env);
+          if(due.change.kind==="put") putRecord(tx,record,validateRecord(due.change.record));
+        }
+        if (operation.preferences) tx.objectStore("userPreferences").put(validate(settingsSchema,{
+          ...operation.preferences,revision:snapshot.settings.revision+1}),singleton);
+      }
+    });
+  } finally { db.close(); }
 }

@@ -15,8 +15,9 @@ test.beforeAll(async () => {
   bundle = result.output[0].code;
 });
 test.beforeEach(async ({ context, page }) => {
+  await context.route("**/repository-harness", route => route.fulfill({ contentType: "text/html", body: "<!doctype html><title>Repository test</title>" }));
   await context.addInitScript({ content: bundle });
-  await page.goto("/");
+  await page.goto("/repository-harness");
 });
 const uuid = (n: number) => "00000000-0000-4000-8000-" + n.toString().padStart(12, "0");
 const sub = uuid(1), occ = uuid(2);
@@ -78,7 +79,7 @@ test("initializes all stores and indexes and keeps equal personal and demo IDs i
 test("serializes two tabs racing an edit and an advance, preserving one successor", async ({ context, page }) => {
   await open(page);
   const other = await context.newPage();
-  await other.goto("/");
+  await other.goto("/repository-harness");
   await open(other);
   expect((await run(page, create())).ok).toBe(true);
   const edits = await Promise.all([run(page, edit(4, "A")), run(other, edit(5, "B"))]);
@@ -182,7 +183,7 @@ test("handles a blocked upgrade across tabs, aborts an abandoned upgrade and pre
   const before = await read(page);
   const blocker = await page.evaluateHandle(() => window.tgRepository.raw());
   const other = await context.newPage();
-  await other.goto("/");
+  await other.goto("/repository-harness");
   expect(await other.evaluate(() => window.tgRepository.recovery(() => window.tgRepository.upgrade()))).toBe("close_other_tabs");
   expect(await page.evaluate(() => window.tgRepository.notified())).toBe(true);
   expect(await page.evaluate(() => window.tgRepository.recovery(() => window.tgRepository.read()))).toBe("reload_app");

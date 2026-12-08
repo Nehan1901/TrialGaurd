@@ -120,6 +120,15 @@
 }
 
 @media (max-width: 354px) {
+  .tabs a { padding-inline: .4rem; }
   .headerInner > .button { font-size: 0.82rem; }
   .wordmark { font-size: 1.23rem; }
+}
+.headerInner { grid-template-columns: 1fr auto; }
+@media (max-width: 760px) { .headerInner { gap: 0; } }
+
+/* At phone widths the tab labels alone leave room for all three destinations. */
+@media (max-width: 425px) {
+  .tabs svg { display: none; }
+  .tabs { column-gap: 0; }
 }

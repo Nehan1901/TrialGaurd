@@ -20,3 +20,13 @@
 **First vertical slice.** On a mobile viewport, enter a short trial with an explicit zone, see the source cutoff and recommended action time, save to IndexedDB, and retrieve the same UUID offline. Sketch the screens and empty, invalid, saved and overdue states while building that flow. A cloud account, background scheduler and live provider are later-release dependencies.
 
 **Approval and evidence gates.** Review the implementation threat model before crossing a new trust boundary. Obtain separate approval for dependencies, migrations, services, credentials, deployment and Git publication. Record test commands after execution. Verify provider configuration, backup retention, platform delivery and actual privileges before making corresponding release claims. [PRD acceptance criteria](PRD.md) · [Cloud security gate](decisions/0006-authenticated-database-commands.md) · [Import and deletion cases](DATA_MIGRATION.md)
+
+### Immediately after TG-013 · TG-013A public website
+
+Deliver the public routes and acceptance checks in ROADMAP.md. Obtain the monitored support destination and owner review of public legal copy before publication. Preserve working paths into local and demo workspaces.
+
+### First capture slice after TG-013A
+
+1. Add manual, screenshot and pasted-text entry paths. Evaluate browser-local OCR with no paid runtime API or default external upload. Discard the raw image once text is available and minimize incidental personal or payment data.
+2. Feed OCR output and pasted text to one constrained parser for provider name, price, currency, frequency, renewal, provider cutoff and source zone. Keep missing and uncertain facts unresolved.
+3. Prefill the existing editable form. Run domain validation, deadline preview and duplicate checks before explicit save. Test incomplete and conflicting facts, privacy boundaries and cancellation of capture.

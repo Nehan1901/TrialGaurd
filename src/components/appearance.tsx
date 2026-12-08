@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import styles from "./index.module.css";
 
 const themes = ["System", "Light", "Dark"] as const;
@@ -11,8 +11,21 @@ const ThemeContext = createContext<{ theme: Theme; setTheme: (theme: Theme) => v
   setTheme: () => undefined,
 });
 
+function subscribeTheme(fn: () => void) {
+  window.addEventListener("storage", fn); window.addEventListener("trialguard-theme", fn);
+  return () => { window.removeEventListener("storage", fn); window.removeEventListener("trialguard-theme", fn); };
+}
+function readTheme(): Theme {
+  try { const saved = localStorage.getItem("trialguard.appearance"); return saved === "Light" || saved === "Dark" ? saved : "System"; }
+  catch { return "System"; }
+}
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("System");
+  const theme = useSyncExternalStore(subscribeTheme, readTheme, () => "System" as Theme);
+  const [error, setError] = useState("");
+  function setTheme(value: Theme) {
+    try { localStorage.setItem("trialguard.appearance", value); window.dispatchEvent(new Event("trialguard-theme")); setError(""); }
+    catch { setError("This browser could not save the appearance setting."); }
+  }
 
   useEffect(() => {
     if (theme === "System") {
@@ -22,7 +35,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, [theme]);
 
-  return <ThemeContext value={{ theme, setTheme }}>{children}</ThemeContext>;
+  return <ThemeContext value={{ theme, setTheme }}>{error && <p role="alert">{error}</p>}{children}</ThemeContext>;
 }
 
 export function Appearance() {
@@ -39,7 +52,7 @@ export function Appearance() {
           </label>
         ))}
       </div>
-      <p className={styles.meta} id="theme-note">This choice lasts until you reload or close the page.</p>
+      <p className={styles.meta} id="theme-note">Saved for this browser on this device.</p>
     </fieldset>
   );
 }

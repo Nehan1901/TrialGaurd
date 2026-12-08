@@ -94,3 +94,14 @@
   .ticketDay { grid-column: 1; grid-row: 1 / span 3; }
   .ticket strong { margin-top: 0; }
 }
+
+.overview > :first-child { margin-bottom: 0; }
+.feature h2, .weekly dd { overflow-wrap: anywhere; }
+.window { display: flex; align-items: center; gap: .65rem; padding: 0 1rem; }
+.window select { min-height: 44px; color: var(--ink); background: var(--surface); font: inherit; }
+.scope { margin: .5rem 1rem; color: var(--muted); font-size: .9rem; }
+.heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+.heading > div { margin:0; }
+.heading a { padding-block:.65rem; font-weight:650; }
+
+.empty { gap: .75rem; padding: clamp(1rem,3vw,2rem); }

@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { Icon } from "./icon";
+import { IndexLink as Link } from "./workspace";
 import { usePathname } from "next/navigation";
 import styles from "./shell.module.css";
 
@@ -11,7 +12,7 @@ const routes = [
 ];
 
 export function Navigation() {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/^\/demo(?=\/|$)/, "") || "/";
   return (
     <header className={styles.header}>
       <div className={styles.headerInner}>
@@ -22,12 +23,9 @@ export function Navigation() {
         <nav className={styles.tabs} aria-label="Main navigation">
           {routes.map(({ path, label }) => {
             const current = pathname === path || (path !== "/" && pathname.startsWith(`${path}/`));
-            return <Link key={path} href={path} aria-current={current ? "page" : undefined}>{label}</Link>;
+            return <Link key={path} href={path} aria-current={current ? "page" : undefined}><span><Icon name={path === "/" ? "overview" : path === "/settings" ? "settings" : "files"}/>{label}</span></Link>;
           })}
         </nav>
-        <Link href="/add" className={styles.button} aria-current={pathname === "/add" ? "page" : undefined}>
-          <span aria-hidden="true">＋</span> File a subscription
-        </Link>
       </div>
     </header>
   );

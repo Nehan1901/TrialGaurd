@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("exposes multiple urgent decisions, detailed facts and a keyboard skip link", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/demo");
   await page.keyboard.press("Tab");
   const skip = page.getByRole("link", { name: "Skip to content" });
   await expect(skip).toBeFocused();
@@ -9,7 +9,7 @@ test("exposes multiple urgent decisions, detailed facts and a keyboard skip link
   await expect(page.getByRole("main")).toBeFocused();
 
   const featured = page.getByRole("article", { name: "Fieldnotes Studio" });
-  await expect(featured.getByRole("link", { name: "Review subscription" })).toHaveAttribute("href", "/subscriptions/fieldnotes");
+  await expect(featured.getByRole("link", { name: "Review subscription" })).toHaveAttribute("href", /^\/demo\/subscriptions\/file#[\da-f-]+$/);
   const more = page.getByRole("region", { name: "Also coming up" });
   await expect(more.getByRole("listitem")).toHaveCount(2);
   await expect(page.getByText("USD 36.00")).toBeHidden();
@@ -17,7 +17,7 @@ test("exposes multiple urgent decisions, detailed facts and a keyboard skip link
   await expect(page.getByText("USD 36.00")).toBeVisible();
   await expect(page.getByText("EUR 8.00")).toBeVisible();
   await more.getByRole("link", { name: /Northstar/ }).press("Enter");
-  await expect(page).toHaveURL("/subscriptions/northstar");
+  await expect(page).toHaveURL(/\/demo\/subscriptions\/file#/);
   const file = page.getByRole("article");
   await expect(file.getByRole("heading", { name: /International Festival Archive/ })).toBeVisible();
   for (const label of [
@@ -29,7 +29,7 @@ test("exposes multiple urgent decisions, detailed facts and a keyboard skip link
 });
 
 test("searches 24 files, handles no matches and preserves unknown and zero facts", async ({ page }) => {
-  await page.goto("/subscriptions");
+  await page.goto("/demo/subscriptions");
   const search = page.getByRole("searchbox");
   await expect(page.getByRole("status")).toHaveText("24 of 24 records");
   await search.fill("international festival");
@@ -44,7 +44,8 @@ test("searches 24 files, handles no matches and preserves unknown and zero facts
   await expect(page.getByText("Price unknown")).toBeVisible();
   await expect(page.getByText("Unknown", { exact: true })).toBeVisible();
 
-  await page.goto("/subscriptions/juniper");
+  await page.goto("/demo/subscriptions");
+  await page.getByRole("link", { name: /Juniper Mail/ }).click();
   await expect(page.getByText("USD 0.00")).toBeVisible();
   await expect(page.getByText("Cadence unknown")).toBeVisible();
   await expect(page.getByText("Unknown", { exact: true })).toHaveCount(3);
@@ -57,7 +58,7 @@ test("previews an editable draft without sending it or displaying a successful s
   });
 
   await page.goto("/add");
-  const button = page.getByRole("button", { name: "Preview record" });
+  const button = page.getByRole("button", { name: "Review details" });
   const name = page.getByLabel("Subscription name");
   await button.click();
   await expect(name).toBeFocused();
@@ -69,22 +70,25 @@ test("previews an editable draft without sending it or displaying a successful s
   await button.click();
   const preview = page.getByRole("region", { name: "Record preview" });
   await expect(preview.getByRole("heading", { name: "Record preview" })).toBeFocused();
-  await expect(preview.getByText("December 5, 2026")).toBeVisible();
+  await expect(preview.getByText(/2026-12-05/)).toBeVisible();
   await expect(preview.getByText(/Price unknown/)).toBeVisible();
   await expect(preview.getByText("Unscheduled")).toBeVisible();
-  await expect(preview.getByText(/Saving is unavailable/)).toBeVisible();
+  await expect(preview.getByRole("button", {name:"Save subscription"})).toBeVisible();
   await expect(name).toHaveValue("Sample Archive");
 
-  await page.getByLabel(/Amount/).fill("0.00");
+  await page.getByRole("button",{name:"Currency Unknown"}).click();
+  await page.getByRole("button",{name:/^USD /}).click();
+  await page.getByLabel(/renewal amount/i).fill("0.00");
   await expect(preview).toHaveCount(0);
   await button.click();
   await expect(preview.getByText(/USD 0.00/)).toBeVisible();
+  page.once("dialog", async dialog => { expect(dialog.type()).toBe("beforeunload"); await dialog.accept(); });
   await page.reload();
   await expect(preview).toHaveCount(0);
   expect(writes).toEqual([]);
 });
 
-test("uses the system theme and supports a tab-session override with keyboard controls", async ({ page }) => {
+test("uses the system theme and supports a persistent override with keyboard controls", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
   await page.goto("/settings");
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(32, 43, 34)");
@@ -93,17 +97,22 @@ test("uses the system theme and supports a tab-session override with keyboard co
   await system.press("ArrowRight");
   await expect(page.getByRole("radio", { name: "Light" })).toBeChecked();
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(246, 244, 233)");
-  await expect(page.getByRole("link", { name: "File a subscription" })).toHaveCSS("transition-duration", "0s");
+  await expect(page.getByRole("link", { name: "Overview" })).toHaveCSS("transition-duration", "0s");
   await page.getByRole("link", { name: "Overview" }).click();
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(246, 244, 233)");
   await page.reload();
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(32, 43, 34)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(246, 244, 233)");
+  await page.getByRole("link", {name:"Settings"}).click();
+  await expect(page.getByRole("radio", {name:"Light"})).toBeChecked();
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(246, 244, 233)");
 });
 
 test("has no page overflow at 320px and preserves a reachable mobile navigation", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/");
-  for (const path of ["/", "/subscriptions", "/subscriptions/northstar", "/add", "/settings"]) {
+  await page.goto("/demo/subscriptions");
+  const dossier = await page.getByRole("link", {name:/Northstar/}).getAttribute("href");
+  for (const path of ["/demo", "/demo/subscriptions", dossier!, "/add", "/settings"]) {
     await page.goto(path);
     await expect(page.getByRole("main")).toBeVisible();
     const dimensions = await page.evaluate(() => ({
@@ -112,8 +121,9 @@ test("has no page overflow at 320px and preserves a reachable mobile navigation"
     }));
     expect(dimensions.page, path).toBeLessThanOrEqual(dimensions.window);
   }
-  await page.getByRole("link", { name: "File a subscription" }).click();
-  await expect(page.getByRole("heading", { name: "File a subscription" })).toBeVisible();
+  await page.getByRole("link", {name:"Subscriptions",exact:true}).click();
+  await page.getByRole("link", { name: "+ Add subscription" }).click();
+  await expect(page.getByRole("heading", { name: "Add subscription" })).toBeVisible();
 });
 
 test("renders both local font files, has no third-party requests and captures preview screens", async ({ page }, testInfo) => {
@@ -123,7 +133,8 @@ test("renders both local font files, has no third-party requests and captures pr
   });
   await page.setViewportSize({ width: 1440, height: 960 });
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/");
+  await page.goto("/demo");
+  await expect(page.getByRole("article")).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => ({
     ui: document.fonts.check('650 16px "Bricolage Grotesque"'),
@@ -137,18 +148,22 @@ test("renders both local font files, has no third-party requests and captures pr
   await page.screenshot({ path: testInfo.outputPath("desktop-dark-overview.png"), fullPage: true });
   await page.emulateMedia({ colorScheme: "light" });
 
-  await page.goto("/subscriptions");
+  await page.goto("/demo/subscriptions");
+  await expect(page.getByRole("link", {name:/Northstar/})).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("desktop-directory.png") });
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/demo");
+  await expect(page.getByRole("article")).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: testInfo.outputPath("mobile-overview.png"), fullPage: true });
   await page.goto("/add");
   await page.screenshot({ path: testInfo.outputPath("mobile-add.png"), fullPage: true });
   await page.mouse.move(0, 0);
   await page.emulateMedia({ colorScheme: "dark" });
-  await page.goto("/subscriptions/northstar");
+  await page.goto("/demo/subscriptions");
+  await page.getByRole("link", {name:/Northstar/}).click();
+  await expect(page.getByRole("article")).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("mobile-dark-dossier.png"), fullPage: true });
   expect(external).toEqual([]);
 });
@@ -162,7 +177,7 @@ test("renders a useful 404 for an unknown dossier", async ({ page }) => {
 test("opens the selected file in view on a touch viewport", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   try {
-    await page.goto(new URL("/", baseURL).href);
+    await page.goto(new URL("/demo", baseURL).href);
     await page.getByRole("link", { name: /Northstar/ }).tap();
     const heading = page.getByRole("article").getByRole("heading");
     await expect(heading).toHaveText(/Northstar/);
@@ -175,13 +190,13 @@ test("opens the selected file in view on a touch viewport", async ({ browser, ba
 test.describe("when scripts are disabled", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("shows synthetic records and keeps the local draft non-submittable", async ({ page }) => {
+  test("keeps local files private and the draft non-submittable", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "What’s coming up" })).toBeVisible();
-    await page.getByRole("link", { name: "File a subscription" }).click();
-    await expect(page.getByRole("button", { name: "Preview record" })).toBeDisabled();
+    await page.getByRole("link", { name: "+ Add subscription" }).click();
+    await expect(page.getByRole("button", { name: "Review details" })).toBeDisabled();
     const markup = await (await page.request.get("/add")).text();
-    expect(markup).toContain("<noscript><p>Enable JavaScript to preview a record.</p></noscript>");
+    expect(markup).toContain("Enable JavaScript to open and save local subscriptions.");
   });
 });
 

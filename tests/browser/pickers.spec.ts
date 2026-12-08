@@ -31,6 +31,7 @@ test("uses a themed calendar with keyboard navigation, selection and clear", asy
   await page.keyboard.press("Escape");
   await expect(calendar).toBeHidden();
   await expect(trigger).toBeFocused();
+  await page.getByText("Advanced details",{exact:true}).click();
   const cutoff = page.getByRole("textbox", { name: /Provider cutoff date/ });
   await cutoff.fill("2026-02-30");
   await cutoff.press("Tab");
@@ -42,7 +43,7 @@ test("searches currencies and IANA zones and previews the selected values", asyn
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/add");
   await page.getByLabel("Subscription name").fill("Sample Studio");
-  const currency = page.getByRole("button", { name: "Currency USD" });
+  const currency = page.getByRole("button", { name: "Currency Unknown" });
   await currency.click();
   const choices = page.getByRole("dialog", { name: "Choose currency" });
   const search = choices.getByRole("searchbox");
@@ -56,8 +57,8 @@ test("searches currencies and IANA zones and previews the selected values", asyn
   await dinar.press("Enter");
   await expect(page.getByRole("button", { name: "Currency KWD" })).toBeFocused();
 
-  await page.getByLabel(/Amount/).fill("4.125");
-  await page.getByRole("button", { name: /Source time zone Unknown/ }).click();
+  await page.getByLabel(/renewal amount/i).fill("4.125");
+  await page.getByRole("button", { name: /Billing time zone Unknown/ }).click();
   const zone = page.getByRole("searchbox", { name: "Search time zones" });
   await zone.fill("no such place");
   await expect(page.getByRole("status")).toHaveText("No matching options. Try another search.");
@@ -66,7 +67,7 @@ test("searches currencies and IANA zones and previews the selected values", asyn
 
   await page.getByRole("button", { name: /Record type Free trial/ }).click();
   await page.getByRole("dialog", { name: "Choose record type" }).getByRole("button", { name: "Subscription" }).click();
-  await page.getByRole("button", { name: "Preview record" }).click();
+  await page.getByRole("button", { name: "Review details" }).click();
   const preview = page.getByRole("region", { name: "Record preview" });
   await expect(preview.getByText("Subscription · KWD 4.125")).toBeVisible();
   await expect(preview.getByText("Asia/Kolkata")).toBeVisible();
@@ -77,7 +78,8 @@ test("keeps the light calendar in view and accepts a tap at 320 pixels", async (
   try {
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto(new URL("/add", baseURL).href);
-    const cutoff = page.getByRole("textbox", { name: /Provider cutoff date/ });
+    await page.getByText("Advanced details",{exact:true}).click();
+  const cutoff = page.getByRole("textbox", { name: /Provider cutoff date/ });
     await cutoff.fill("2026-02-10");
     await page.getByRole("button", { name: "Open provider cutoff date calendar" }).tap();
     const calendar = page.getByRole("dialog", { name: "Choose provider cutoff date" });

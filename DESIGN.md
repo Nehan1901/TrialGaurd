@@ -34,3 +34,11 @@ Use canvas for the page, surface for paper and tint for selected or highlighted 
 ## Accessibility and motion
 
 Target WCAG 2.2 AA. Preserve a skip link, semantic headings and landmarks, visible offset focus, 44px interactive targets where practical, and a usable reading and tab order at narrow widths. Announce changing results and preview feedback where focus alone will not communicate the update. Use short transitions for direct interaction feedback and remove them under reduced motion. Avoid glass effects, decorative gradients and charts, generic KPI tiles, pill-shaped chrome, stock marks and entrance animation.
+
+Place Add subscription in the directory toolbar and on Overview. Keep entry and editing on one readable column of paper, with paired controls where space permits. In dossiers, keep frequent actions visible and group occasional operations under Manage file. Use readable activity descriptions and name the reviewed reminder slot.
+
+## User Experience Quality
+
+For each feature, walk through first use, successful completion, interruption and recovery. Protect meaningful unsaved edits, offer a safe way back, and make irreversible actions explicit. Test empty, pending, success and failure states with keyboard input and a narrow viewport. Keep controls, visual hierarchy and terminology consistent. Describe only outcomes the app can verify. Apply these checks to manual entry, reviewed capture, Calendar, sign-in and synchronization.
+
+For each release, inspect the rendered workflow in both themes, including first-time discovery and recovery. Verify persistence across reload, privacy boundaries, performance with representative records and any platform or support limitations users need to know.

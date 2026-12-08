@@ -7,7 +7,7 @@ TrialGuard is a privacy-first, free-first subscription-management Progressive We
 ## Development rules
 
 - Read the relevant product and planning documents before making material product decisions.
-- Read [DESIGN.md](DESIGN.md) for frontend work and use the repository-local `trialguard-design` skill for Index implementation and review.
+- Read [DESIGN.md](DESIGN.md), including its User Experience Quality standard, for frontend work and use the repository-local `trialguard-design` skill for Index implementation and review.
 - Separate confirmed requirements from proposals and assumptions in code, issues, pull requests, and documentation.
 - Prefer simple, open-source, browser-native solutions. Do not add paid services or mandatory paid AI APIs without explicit approval.
 - Do not implement external integrations, credential handling, browser extensions, OCR, or AI extraction until their scope and security model are approved.

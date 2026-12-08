@@ -6,6 +6,7 @@ export default defineConfig([
   ...next,
   ...typescript,
   globalIgnores([
+    "public/sw.js",
     ".next/**",
     ".pnpm-store/**",
     ".playwright-browsers/**",

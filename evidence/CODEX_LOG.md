@@ -31,6 +31,22 @@ After dependency approval, implemented the deterministic domain functions, appli
 
 Implemented version 1 of the IndexedDB repository for the existing application commands. Verified the TG-010 baseline, reload, atomic rollback, two-tab conflicts, blocked upgrades and dataset isolation. Lint, strict type checking, 107 unit tests, the production build and 25 Chromium tests passed. Quota recovery was fault-injected. [Files, commands, limitations and TG-012 handoff](TG-011_INDEXEDDB.md).
 
+## TG-012 implementation · December 7, 2026
+
+Connected the Index screens to domain commands and the isolated personal and demo IndexedDB repositories. Verified the personal filing and management workflows, conflict and storage recovery, reminder timing, and keyboard interaction on a narrow screen. Lint, strict type checking, 110 unit tests, the production build and 35 Chromium tests passed. [Changed files, test commands, privacy considerations and TG-013 handoff](TG-012_FUNCTIONAL_UI.md).
+
+## TG-012A · December 7, 2026
+
+Refined the Index navigation, forms, dossier, reminder plan and activity history. Reviewed rendered desktop and mobile screens in both themes. Lint, strict types, production build, 110 unit tests and 38 Chromium tests passed. [Implementation evidence and screenshots](TG-012A_INDEX_POLISH.md).
+
+## TG-012B · December 7, 2026
+
+Verified unsaved-edit protection, occurrence review, field-specific validation and responsive interactions. Lint, strict types, 110 unit tests, the production build and 43 Chromium tests passed. [Evidence, screenshots and browser limits](TG-012B_INTERACTION_QUALITY.md).
+
+## TG-013 · December 8, 2026
+
+Added build-verified offline shells, versioned personal backups, selective restore and confirmed personal-data deletion. Exercised interrupted writes, stale approvals, offline mutation and worker replacement against the production build. Lint, strict types, 113 unit tests, build and 47 Chromium tests passed. [Files, test scope, rendered preview and release limits](TG-013_LOCAL_FOUNDATION.md).
+
 ## Logging rules
 
 - Use the date in the project owner’s local timezone when known.

@@ -5,6 +5,9 @@ import type { PickerOption } from "../demo/form-options";
 import styles from "./pickers.module.css";
 
 type Props = {
+  initialValue?: string;
+  errorId?: string;
+  value?: string;
   name: string;
   label: string;
   options: readonly PickerOption[];
@@ -12,12 +15,13 @@ type Props = {
   onChange: (value: string) => void;
 };
 
-export function OptionPicker({ name, label, options, searchLabel, onChange }: Props) {
+export function OptionPicker({ errorId, value: controlled, initialValue, name, label, options, searchLabel, onChange }: Props) {
   const id = useId();
   const anchor = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
-  const [value, setValue] = useState(options[0]?.value ?? "");
+  const [selection, setValue] = useState(initialValue ?? options[0]?.value ?? "");
+  const value = controlled ?? selection;
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [activeOption, setActiveOption] = useState<string | null>(null);
@@ -77,7 +81,7 @@ export function OptionPicker({ name, label, options, searchLabel, onChange }: Pr
   return (
     <div className={styles.field}>
       <label id={`${id}-label`} htmlFor={id}>{label}</label>
-      <button ref={anchor} id={id} type="button" className={styles.trigger} popoverTarget={`${id}-options`}
+      <button data-invalid={errorId ? true : undefined} aria-describedby={errorId} ref={anchor} id={id} type="button" className={styles.trigger} popoverTarget={`${id}-options`}
         aria-labelledby={`${id}-label ${id}-value`} aria-haspopup="dialog">
         <span id={`${id}-value`}>{selected?.label}</span>
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
@@ -98,7 +102,7 @@ export function OptionPicker({ name, label, options, searchLabel, onChange }: Pr
           <>
             <div className={styles.menuHeading}>
               <strong>{label}</strong>
-              <button type="button" className={styles.close} aria-label="Close choices"
+              <button type="button" className={styles.close} title="Close choices" aria-label="Close choices"
                 onClick={() => {
                   panel.current?.hidePopover();
                   anchor.current?.focus();

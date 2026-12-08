@@ -237,3 +237,82 @@
   .fileStates, .fields { grid-template-columns: 1fr; }
   .fileStates > div { display: grid; grid-template-columns: 1.1fr 1fr; align-items: baseline; gap: 0.65rem; }
 }
+
+.controls { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1rem; margin:.85rem 0; }
+.section, .mode, .alert, .feedback { margin-block:1rem; padding:1rem; border:1px solid var(--line); background:var(--surface); }
+.mode, .feedback { background:var(--tint); color:var(--ink); }
+.mode a { margin-inline-start:1rem; }
+.alert, .entry [role=alert] { color:var(--urgent); }
+.entry details, .entry summary, .section summary { margin-block:1rem; }
+.entry textarea, .entry select, .searchHeader select { font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--line); padding:.6rem; max-width:100%; }
+.entry input[type=checkbox] { width:1.2rem; min-height:1.2rem; display:inline; vertical-align:middle; }
+.section li, .settingsList dd, .entry label { overflow-wrap:anywhere; }
+.controls button, .section button, .feedback button, .mode a { min-height:44px; }
+
+
+/* Source dates and zones may need several lines on narrow dossier cards. */
+.deadlines .basis { white-space: normal; overflow-wrap: anywhere; }
+.fileName, .rate, .preview h3 { overflow-wrap: anywhere; }
+.entry label > input:not([type="checkbox"], [type="hidden"]), .entry textarea {
+  width: 100%; min-width: 0; min-height: 44px; font: inherit;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: .25rem; padding: .45rem .65rem;
+}
+.controls button:not([class]), .section button, .alert button, .preview button:not([class]) {
+  padding: .4rem .75rem; border: 1px solid var(--line); border-radius: .3rem;
+  background: var(--surface); color: var(--accent); font: inherit; font-weight: 650;
+}
+.controls .secondary { margin: 0; }
+.feedback { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.feedback button { min-width: 44px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: .3rem; }
+
+.entryLayout { display: grid; grid-template-columns: minmax(0,1fr); max-width: 46rem; margin-inline: auto; gap: 1rem; }
+.entryLayout h1, .pageHeading h1 { font-size: clamp(2rem,4vw,3.2rem); }
+.entryLayout .textLink { border: 0; background: transparent; color: var(--accent); padding: 0; }
+.entry legend { font-size: 1.1rem; }
+.fields { align-items: start; gap: 1.15rem 1rem; }
+.fields label, .entry label { font-weight: 600; }
+.fields label > input { display: block; margin-top: .22rem; }
+.entry summary, .section summary, .more summary { cursor: pointer; padding-block: .65rem; }
+.entry details { border-top: 1px solid var(--line); }
+.searchHeader { justify-content: flex-start; }
+.searchBox { flex: 1 1 16rem; }
+.searchHeader select { display: block; margin-top: .22rem; min-height: 44px; border-radius: .25rem; }
+.searchHeader > p { flex-basis: 100%; }
+.section { border: 0; border-top: 1px solid var(--line); padding: 1.25rem 0; background: transparent; }
+.section h2 { font-size: 1.35rem; }
+.section summary, .more summary { font-weight: 650; color: var(--accent); min-height: 44px; }
+.more[open] { flex-basis: 100%; }
+.danger { color: var(--urgent); background: transparent; border: 0; text-decoration: underline; }
+.timeline { list-style: none; padding: 0; margin-block: .75rem; }
+.timeline li { padding: .75rem 1rem; border-inline-start: 2px solid var(--line); margin-block: .25rem; }
+.timeline .controls { margin: .35rem 0 0; }
+.timeline .controls button { border: 0; background: transparent; padding-inline: 0; }
+.feedback { position: fixed; inset: auto 1rem 1rem auto; z-index: 3; margin: 0; padding: .25rem .5rem .25rem 1rem; border-radius: .45rem; max-width: calc(100% - 2rem); box-shadow: 0 2px 6px var(--canvas); }
+.feedback button { background: transparent; border: 0; }
+@media (max-width: 640px) {
+  .fields { grid-template-columns: 1fr; }
+  .searchBox { flex-basis: 100%; }
+}
+.settings .entry fieldset > :where(label, div, button) { margin-top: .8rem; }
+.source summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--accent); text-decoration: underline; font-size: .875rem; font-weight: 500; }
+.source small { display: block; white-space: normal; overflow-wrap: anywhere; }
+.fields .error { color: var(--urgent); }
+.discard { max-width:min(28rem, calc(100% - 2rem)); padding:1.5rem; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:.45rem; }
+.discard::backdrop { background:rgba(12,25,18,.6); }
+.discard p { margin-block:1rem; }
+.discard .controls { margin-bottom:0; }
+.fileStates dd, .otherDates dd { font-weight:550; }
+.fileTop .fileMark { width:2.25rem;height:2.25rem; }
+
+.backup { border:0; padding:0; margin:1rem 0; display:grid; gap:1rem; min-width:0; justify-items:start; }
+.backup input[type=file] { max-width:100%; display:block; }
+.backup li { margin-block:.5rem; }
+.detail > .meta { margin-block:1.25rem .5rem; }
+.settings, .settings > *, .backup, .backup label { min-inline-size: 0; max-inline-size: 100%; }
+.backup { grid-template-columns: minmax(0,1fr); }
+.backup input[type=file] { width:100%; }
+
+.backup ul { list-style:none; padding:0; margin:.75rem 0; }
+.backup li label { display:flex; align-items:center; gap:.5rem; min-height:44px; border-block-end:1px solid var(--line); }
+.backup button { min-height:44px; }

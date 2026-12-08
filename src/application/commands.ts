@@ -156,10 +156,17 @@ export function reconcileDue(snapshot: Snapshot, id: Id, env: Environment): Deci
   return { change: { kind: "put", record, expectedRevision: existing.subscription.revision }, outcome: saved(record) };
 }
 
-export async function execute(repository: Repository, command: Command, env: Environment): Promise<Result<Outcome>> {
+export async function execute(repository: Repository, command: Command, env: Environment, reviewedDefaultBufferHours?: number): Promise<Result<Outcome>> {
   try {
     const validated = validate(commandSchema, command);
-    const value = await repository.transact(snapshot => decide(snapshot, validated, env));
+    const value = await repository.transact(snapshot => {
+      // A preview using the default is valid only while that default still applies.
+      if (validated.type === "createSubscription" && validated.draft.bufferHours === undefined &&
+          reviewedDefaultBufferHours !== undefined && reviewedDefaultBufferHours !== snapshot.settings.defaultBufferHours) {
+        throw new DomainError("revision_conflict", "defaultBufferHours", snapshot.settings.revision);
+      }
+      return decide(snapshot, validated, env);
+    });
     return { ok: true, value };
   } catch (error) {
     if (!(error instanceof DomainError)) throw error;

@@ -4,7 +4,7 @@ TrialGuard is a free-first, privacy-first, cross-platform subscription-managemen
 
 ## Current status
 
-TG-009 provides a runnable Index preview with 24 synthetic subscriptions, an overview, searchable directory, dossier pages, a local form preview and appearance settings. TG-010 adds a tested TypeScript domain engine for deadlines, recurrence, lifecycle, reminders and exact money summaries. TG-011 adds a browser-tested IndexedDB repository with separate personal and demo datasets. The Index preview still uses synthetic records.
+TrialGuard stores personal subscription files locally in IndexedDB. Settings provides versioned backup, previewed restore and confirmed local deletion. Personal tracking starts empty. File a trial or subscription, review its deadline, and save it to this browser profile. The dashboard groups potential charges and accepted commitments by currency. The demo workspace has 24 sample files and a fixed clock.
 
 ## Run locally
 
@@ -15,7 +15,7 @@ pnpm install --frozen-lockfile --ignore-scripts --strict-peer-dependencies
 NEXT_TELEMETRY_DISABLED=1 pnpm dev --hostname 127.0.0.1
 ```
 
-Open http://127.0.0.1:3000. Use sample details in the form. Nothing entered there is saved.
+Open http://127.0.0.1:3000 for personal files or http://127.0.0.1:3000/demo for the isolated sample workspace. Preferences follow the workspace. Appearance follows the browser. Clearing site data or browser eviction can remove saved records.
 
 ```sh
 pnpm lint
@@ -26,13 +26,13 @@ PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers pnpm exec playwright install chrom
 PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers pnpm test:e2e
 ```
 
-Playwright launches the production build on loopback port 3100.
+Playwright launches the production build on loopback port 3100. To try installation and offline use yourself, run `pnpm build` followed by `pnpm start --hostname 127.0.0.1`. Open Settings online once and wait for the offline-ready message. Keep the generated `public/sw.js` alongside the matching production build.
 
 ## Release strategy
 
 - **V0.1 — Functional Prototype:** local manual tracking, subscription intent, calculations, cancellation links, duplicate warnings, and a money-at-risk dashboard.
 - **V0.2 — Usable MVP:** authentication, secure cloud storage, cross-device synchronization, Google Calendar integration, reminders that work while the site is closed, export, and deletion.
-- **V0.3 — Intelligent MVP:** authorized Gmail detection, rule-based and pasted-text capture, review workflows, duplicate merging, and feasible browser capture.
+- **V0.3 — Intelligent MVP:** authorized Gmail detection, reuse of the local extraction engine, inbox review workflows, duplicate merging, and feasible browser capture.
 - **V1.0 — Challenge Release:** stable and tested release, synthetic-data demo mode, security/privacy review, CI/CD, public documentation, and authentic challenge evidence.
 
 ## Guiding constraints
@@ -65,7 +65,8 @@ Playwright launches the production build on loopback port 3100.
 - [TG-009 scaffold and verification](evidence/TG-009_APPLICATION_SHELL.md)
 - [TG-010 domain engine and verification](evidence/TG-010_DOMAIN_ENGINE.md)
 - [TG-011 local persistence and verification](evidence/TG-011_INDEXEDDB.md)
+- [TG-012 functional UI and verification](evidence/TG-012_FUNCTIONAL_UI.md)
 
 ## Next implementation slice
 
-TG-012 connects the Index form, dossier and dashboard to the [local repository](src/adapters/indexeddb/repository.ts). Its first flow is entering a short trial, reviewing the deadline, saving and reopening the same occurrence after reload.
+[TG-013 implementation and verification](evidence/TG-013_LOCAL_FOUNDATION.md). TG-013A covers the public website, support and owner-reviewed legal content. Reviewed local screenshot and text capture follows.

@@ -89,3 +89,7 @@ time, data { font-variant-numeric: lining-nums tabular-nums; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+button:disabled { cursor:default; opacity:.65; }
+@media (prefers-reduced-motion:no-preference) {
+  button:enabled:active { transform:translateY(1px); }
+}

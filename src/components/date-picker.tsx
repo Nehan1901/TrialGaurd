@@ -10,19 +10,20 @@ const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 const invalidDate = "Enter a valid date from 1900 to 9999 in YYYY-MM-DD format.";
 
 type Props = {
+  initialValue?: string;
   name: string;
   label: string;
   onChange: () => void;
 };
 
-export function DatePicker({ name, label, onChange }: Props) {
+export function DatePicker({ initialValue, name, label, onChange }: Props) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const activeDay = useRef<HTMLButtonElement>(null);
   const focusDay = useRef(false);
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState(initialValue ?? "");
   const [error, setError] = useState(false);
   const [cursor, setCursor] = useState<Date | null>(null);
   const [today, setToday] = useState<Date | null>(null);
@@ -80,7 +81,7 @@ export function DatePicker({ name, label, onChange }: Props) {
           onChange={(event) => updateDate(event.target.value)}
           onBlur={() => setError(value !== "" && !parseCivilDate(value))}
           onInvalid={() => setError(true)} />
-        <button type="button" ref={trigger} aria-label={`Open ${label.toLowerCase()} calendar`}
+        <button type="button" ref={trigger} title={`Open ${label.toLowerCase()} calendar`} aria-label={`Open ${label.toLowerCase()} calendar`}
           aria-haspopup="dialog" popoverTarget={`${id}-calendar`}>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
             <rect x="3.5" y="5.5" width="17" height="15" rx="2" />
@@ -102,10 +103,10 @@ export function DatePicker({ name, label, onChange }: Props) {
         {cursor && (
           <>
             <div className={styles.calendarHeader}>
-              <button type="button" aria-label="Previous month" disabled={shiftMonth(cursor, -1) < minCivilDate}
+              <button type="button" title="Previous month" aria-label="Previous month" disabled={shiftMonth(cursor, -1) < minCivilDate}
                 onClick={() => move(shiftMonth(cursor, -1))}>‹</button>
               <strong aria-live="polite">{monthLabel.format(cursor)}</strong>
-              <button type="button" aria-label="Next month" disabled={shiftMonth(cursor, 1) > maxCivilDate}
+              <button type="button" title="Next month" aria-label="Next month" disabled={shiftMonth(cursor, 1) > maxCivilDate}
                 onClick={() => move(shiftMonth(cursor, 1))}>›</button>
             </div>
             <table className={styles.days} aria-label={monthLabel.format(cursor)}>
